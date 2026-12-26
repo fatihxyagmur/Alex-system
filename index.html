@@ -1,708 +1,507 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALEXIX SYSTEM v4.2 // ACCESS TERMINAL</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Courier New', Courier, monospace;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALEXIX SYSTEM v4.2 // ACCESS TERMINAL</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+    }
 
-        body {
-            background-color: #020802;
-            color: #00ff41;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+    body {
+      background-color: #020802;
+      color: #00ff41;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.25;
-        }
+    #matrix-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.22;
+    }
 
-        #login-screen {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: rgba(0, 10, 0, 0.85);
-            padding: 20px;
-            text-align: center;
-        }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
 
-        .login-box {
-            border: 1px solid #00ff41;
-            background: rgba(0, 20, 0, 0.92);
-            padding: 36px 26px;
-            box-shadow: 0 0 25px rgba(0, 255, 65, 0.3);
-            max-width: 420px;
-            width: 100%;
-            border-radius: 4px;
-        }
+    .box {
+      background: rgba(2, 16, 4, 0.9);
+      border: 1px solid #00ff41;
+      box-shadow: 0 0 18px rgba(0, 255, 65, 0.22);
+      padding: 22px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
 
-        .login-box h1 {
-            font-size: 1.45rem;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 10px #00ff41;
-        }
+    h1, h2, h3 {
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+    }
 
-        .login-box p {
-            font-size: 0.82rem;
-            color: #00aa2b;
-            margin-bottom: 22px;
-        }
+    .header {
+      text-align: center;
+      border-bottom: 1px dashed #00ff41;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
 
-        input[type="password"], input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            background: #001100;
-            border: 1px solid #00ff41;
-            color: #00ff41;
-            font-size: 1rem;
-            outline: none;
-            margin-bottom: 14px;
-            text-align: center;
-            letter-spacing: 1.5px;
-        }
+    .sub {
+      color: #7cff9c;
+      font-size: 13px;
+      margin-top: 6px;
+    }
 
-        input:focus {
-            box-shadow: 0 0 10px #00ff41;
-        }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: #010a02;
+      border: 1px solid #00ff41;
+      color: #00ff41;
+      padding: 12px;
+      font-size: 15px;
+      margin: 10px 0 12px;
+      border-radius: 4px;
+      outline: none;
+    }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #003300;
-            border: 1px solid #00ff41;
-            color: #00ff41;
-            font-size: 0.95rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
+    input:focus {
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.45);
+    }
 
-        button:hover {
-            background: #00ff41;
-            color: #000;
-            box-shadow: 0 0 15px #00ff41;
-        }
+    button {
+      background: #002b0b;
+      color: #00ff41;
+      border: 1px solid #00ff41;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: 0.2s;
+      margin: 4px 4px 4px 0;
+    }
 
-        #login-error {
-            color: #ff3333;
-            font-size: 0.85rem;
-            margin-top: 10px;
-            display: none;
-        }
+    button:hover {
+      background: #00ff41;
+      color: #020802;
+      box-shadow: 0 0 12px #00ff41;
+    }
 
-        #main-panel {
-            display: none;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+    .btn-danger {
+      border-color: #ff4757;
+      color: #ff6b81;
+      background: #220407;
+    }
 
-        header {
-            border-bottom: 1px solid #00ff41;
-            padding-bottom: 14px;
-            margin-bottom: 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+    .btn-danger:hover {
+      background: #ff4757;
+      color: #fff;
+      box-shadow: 0 0 12px #ff4757;
+    }
 
-        header h2 {
-            font-size: 1.3rem;
-            text-shadow: 0 0 8px #00ff41;
-        }
+    .hidden {
+      display: none !important;
+    }
 
-        .status-badge {
-            font-size: 0.8rem;
-            padding: 5px 10px;
-            border: 1px solid #00ff41;
-            background: rgba(0, 255, 65, 0.1);
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
 
-        .section-title {
-            font-size: 0.88rem;
-            color: #00bb33;
-            margin: 14px 0 10px 0;
-            letter-spacing: 1px;
-        }
+    .tab-btn.active {
+      background: #00ff41;
+      color: #020802;
+    }
 
-        .platform-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 10px;
-            margin-bottom: 22px;
-        }
+    .progress-wrap {
+      width: 100%;
+      height: 16px;
+      border: 1px solid #00ff41;
+      background: #010a02;
+      margin: 12px 0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
 
-        .plat-btn {
-            padding: 13px 10px;
-            background: rgba(0, 25, 0, 0.85);
-            border: 1px solid #00661a;
-            color: #00ff41;
-            font-size: 0.88rem;
-            text-align: center;
-        }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #008f23, #00ff41);
+      transition: width 0.25s linear;
+    }
 
-        .plat-btn.priority {
-            border: 1px solid #00ff41;
-            background: rgba(0, 52, 0, 0.92);
-            box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.22);
-        }
+    .terminal-log {
+      background: #010701;
+      border: 1px solid #0b5d1e;
+      padding: 12px;
+      min-height: 90px;
+      max-height: 210px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
 
-        .plat-btn.active {
-            background: #00ff41;
-            color: #000;
-            box-shadow: 0 0 15px #00ff41;
-        }
+    .sim-report {
+      border: 1px solid #00ff41;
+      background: rgba(0, 40, 10, 0.55);
+      padding: 14px;
+      margin-top: 14px;
+      border-radius: 4px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
 
-        .query-box {
-            border: 1px solid #00ff41;
-            background: rgba(0, 15, 0, 0.93);
-            padding: 22px;
-            margin-bottom: 24px;
-            display: none;
-        }
+    .sim-report .badge {
+      display: inline-block;
+      background: #ff4757;
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
 
-        .query-box.active {
-            display: block;
-        }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
 
-        .query-box h3 {
-            margin-bottom: 14px;
-            border-bottom: 1px dashed #00661a;
-            padding-bottom: 8px;
-            font-size: 1.05rem;
-        }
+    .status-line {
+      font-size: 12px;
+      color: #7cff9c;
+      margin-top: 6px;
+    }
 
-        .input-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+    .error {
+      color: #ff6b81;
+      font-size: 13px;
+      margin-top: 6px;
+    }
 
-        .input-row input {
-            flex: 1;
-            min-width: 220px;
-            margin-bottom: 0;
-            text-align: left;
-        }
-
-        .input-row button {
-            width: auto;
-            min-width: 150px;
-        }
-
-        .terminal-loader {
-            display: none;
-            margin-top: 18px;
-            padding: 14px;
-            background: #000;
-            border: 1px solid #00ff41;
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        .progress-bar-wrap {
-            width: 100%;
-            height: 13px;
-            border: 1px solid #00ff41;
-            margin-top: 10px;
-            background: #001100;
-        }
-
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #00ff41;
-            transition: width 0.2s linear;
-        }
-
-        .results-container {
-            display: none;
-            margin-top: 22px;
-            border-top: 2px solid #00ff41;
-            padding-top: 18px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .info-card {
-            border: 1px solid #00661a;
-            background: rgba(0, 25, 0, 0.82);
-            padding: 15px;
-        }
-
-        .info-card h4 {
-            color: #00ff41;
-            margin-bottom: 10px;
-            font-size: 0.94rem;
-            border-bottom: 1px solid #004411;
-            padding-bottom: 5px;
-        }
-
-        .info-row {
-            margin-bottom: 7px;
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-
-        .label {
-            color: #00aa2b;
-            font-weight: bold;
-        }
-
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #ff3333;
-            font-weight: bold;
-            margin-bottom: 9px;
-            text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
-        }
-
-        .red-dot {
-            width: 11px;
-            height: 11px;
-            background-color: #ff0000;
-            border-radius: 50%;
-            display: inline-block;
-            animation: blink 1s infinite;
-            box-shadow: 0 0 12px #ff0000;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.2; transform: scale(0.75); }
-        }
-
-        .actions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-            gap: 10px;
-            margin: 12px 0 20px 0;
-        }
-
-        .action-btn {
-            background: #1a0000;
-            border: 1px solid #ff3333;
-            color: #ff6666;
-            font-size: 0.8rem;
-            padding: 10px;
-        }
-
-        .action-btn:hover {
-            background: #ff3333;
-            color: #000;
-            box-shadow: 0 0 12px #ff3333;
-        }
-
-        #action-log {
-            font-size: 0.84rem;
-            color: #ffcc00;
-            margin-bottom: 14px;
-            min-height: 22px;
-        }
-
-        .more-info-btn {
-            background: rgba(0, 60, 0, 0.9);
-            border: 1px dashed #00ff41;
-            margin-top: 6px;
-        }
-
-        #deep-info-result {
-            display: none;
-            margin-top: 14px;
-            border: 1px solid #ff3333;
-            background: rgba(30, 0, 0, 0.55);
-            padding: 15px;
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            background: #002200;
-            border: 1px solid #00ff41;
-            color: #00ff41;
-            padding: 12px 18px;
-            font-size: 0.85rem;
-            display: none;
-            box-shadow: 0 0 15px #00ff41;
-            z-index: 999;
-        }
-    </style>
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #4aa962;
+      margin-top: 18px;
+    }
+  </style>
 </head>
 <body>
-    <canvas id="matrix-bg"></canvas>
+  <canvas id="matrix-bg"></canvas>
 
+  <div class="container">
     <!-- GİRİŞ EKRANI -->
-    <div id="login-screen">
-        <div class="login-box">
-            <h1>HOŞ GELDİNİZ ALEXIX SYSTEM</h1>
-            <p>[ ENCRYPTED ACCESS REQUIRED // NODE_63 ]</p>
-            <input type="password" id="password-input" placeholder="ŞİFREYİ GİRİNİZ..." onkeypress="if(event.key==='Enter') checkLogin()">
-            <button onclick="checkLogin()">SİSTEME GİRİŞ YAP</button>
-            <div id="login-error">[!] HATALI ŞİFRE. ERİŞİM REDDEDİLDİ.</div>
-        </div>
+    <div id="login-screen" class="box">
+      <div class="header">
+        <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
+        <div class="sub">v4.2 ENCRYPTED ACCESS NODE &bull; AUTH REQUIRED</div>
+      </div>
+      <label for="login-pass">ERİŞİM ŞİFRESİ:</label>
+      <input type="password" id="login-pass" placeholder="Şifreyi girin..." autocomplete="off">
+      <button onclick="checkLogin()">SİSTEME GİRİŞ YAP</button>
+      <div id="login-error" class="error"></div>
+      <div class="status-line">Bağlantı: TLS 1.3 [SIMÜLASYON MODU]</div>
     </div>
 
     <!-- ANA PANEL -->
-    <div id="main-panel">
-        <header>
-            <h2>ALEXIX SYSTEM // DATA TERMINAL</h2>
-            <div class="status-badge"><span class="red-dot" style="width:8px;height:8px;"></span> CONNECTION: ENCRYPTED</div>
-        </header>
-
-        <!-- EN ÜST ÖNCELİKLİ SORGULAR -->
-        <div class="section-title">>> ANA MODÜLLER (ÖNCELİKLİ)</div>
-        <div class="platform-grid">
-            <button class="plat-btn priority active" onclick="switchTab('insta', this)">İNSTA SORGU</button>
-            <button class="plat-btn priority" onclick="switchTab('tiktok', this)">TİKTOK SORGU</button>
-            <button class="plat-btn priority" onclick="switchTab('meid', this)">MEID SORGU</button>
+    <div id="main-panel" class="hidden">
+      <div class="box">
+        <div class="header">
+          <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
+          <div class="sub">AKTİF OTURUM: ADMIN &bull; NODE: TR-63 &bull; DURUM: ÇEVRİMİÇİ</div>
         </div>
 
-        <!-- EK PLATFORM SORGULARI -->
-        <div class="section-title">>> EK AĞ & PLATFORM SORGULARI</div>
-        <div class="platform-grid">
-            <button class="plat-btn" onclick="switchTab('whatsapp', this)">WHATSAPP SORGU</button>
-            <button class="plat-btn" onclick="switchTab('telegram', this)">TELEGRAM SORGU</button>
-            <button class="plat-btn" onclick="switchTab('facebook', this)">FACEBOOK SORGU</button>
-            <button class="plat-btn" onclick="switchTab('snapchat', this)">SNAPCHAT SORGU</button>
-            <button class="plat-btn" onclick="switchTab('x', this)">X (TWITTER) SORGU</button>
-            <button class="plat-btn" onclick="switchTab('ip', this)">IP / KONUM İZLEME</button>
-            <button class="plat-btn" onclick="switchTab('gsm', this)">GSM / HAT SORGU</button>
-            <button class="plat-btn" onclick="switchTab('imei', this)">IMEI ANALİZ</button>
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-insta" onclick="switchTab('insta')">İNSTA SORGU</button>
+          <button class="tab-btn" id="tab-meid" onclick="switchTab('meid')">MEID / TELEFON SORGU</button>
+          <button class="tab-btn" id="tab-remote" onclick="switchTab('remote')">UZAKTAN KONTROL</button>
+          <button class="btn-danger" onclick="logout()">ÇIKIŞ</button>
         </div>
 
         <!-- İNSTA SORGU -->
-        <div id="tab-insta" class="query-box active">
-            <h3>[>] İNSTAGRAM VERİ & SIZMA MODÜLÜ</h3>
-            <div class="input-row">
-                <input type="text" id="insta-input" placeholder="Kullanıcı adı giriniz (mahir006363)..." onkeypress="if(event.key==='Enter') startInstaScan()">
-                <button onclick="startInstaScan()">SORGULA</button>
-            </div>
+        <section id="section-insta">
+          <h2>INSTAGRAM VERİ TARAMA</h2>
+          <p class="status-line">Hedef kullanıcı adı girin ve taramayı başlatın (20 sn canlı simülasyon).</p>
+          <input type="text" id="insta-input" placeholder="Örn: mahir006363">
+          <button onclick="startInstaScan()">TARAMAYI BAŞLAT</button>
+          <div class="progress-wrap">
+            <div id="insta-progress" class="progress-bar"></div>
+          </div>
+          <div id="insta-log" class="terminal-log">>> Sistem hazır. Hedef bekleniyor...</div>
+          <div id="insta-result"></div>
+        </section>
 
-            <div id="insta-loader" class="terminal-loader">
-                <div id="insta-log-text">> Taranıyor...</div>
-                <div class="progress-bar-wrap">
-                    <div id="insta-progress" class="progress-bar"></div>
-                </div>
-                <div style="margin-top:6px; font-size:0.78rem; color:#00aa2b;">Kalan süre: <span id="insta-timer">20</span> saniye</div>
-            </div>
+        <!-- MEID / TELEFON SORGU -->
+        <section id="section-meid" class="hidden">
+          <h2>MEID / NUMARA & SIM ANALİZİ</h2>
+          <p class="status-line">MEID sonu (örn: 056) veya telefon numarası (+90 543... / +90 542...) girin.</p>
+          <input type="text" id="meid-input" placeholder="Örn: 056 veya +90 543 862 89 18">
+          <button onclick="startMeidScan()">CİHAZI SORGULA</button>
+          <button onclick="quickFill('056')">Hızlı: 056</button>
+          <button onclick="quickFill('+90 543 862 89 18')">Hızlı: Yeni Hat</button>
+          <button onclick="quickFill('+90 542 162 06 27')">Hızlı: Orijinal Hat</button>
+          <div class="progress-wrap">
+            <div id="meid-progress" class="progress-bar"></div>
+          </div>
+          <div id="meid-log" class="terminal-log">>> MEID / IMSI veritabanı hazır...</div>
+          <div id="meid-result"></div>
+        </section>
 
-            <div id="insta-results" class="results-container">
-                <div class="grid-2">
-                    <div class="info-card">
-                        <h4>HEDEF & CANLI KONUM</h4>
-                        <div class="live-badge"><span class="red-dot"></span> CANLI KONUM</div>
-                        <div class="info-row"><span class="label">Durum:</span> Hesaba giren kişi tespit edildi</div>
-                        <div class="info-row"><span class="label">Kullanıcı Adı:</span> mahir006363</div>
-                        <div class="info-row"><span class="label">Konum:</span> Şanlıurfa Mehmet Akif Ersoy mahallesi hamide caddesi tenekeci Mahmut park</div>
-                    </div>
+        <!-- UZAKTAN KONTROL -->
+        <section id="section-remote" class="hidden">
+          <h2>UZAKTAN MÜDAHALE MODÜLÜ</h2>
+          <p class="status-line">Hedef cihaz üzerindeki komutlar simülasyon günlüğüne kaydedilir.</p>
+          <div class="grid-2">
+            <button onclick="runRemoteAction('ÖN / ARKA KAMERA BAĞLANTISI')">KAMERA ERİŞİMİ</button>
+            <button onclick="runRemoteAction('MİKROFON SES DİNLEME / KAYIT')">SES KAYDI BAŞLAT</button>
+            <button onclick="runRemoteAction('GPS ANLIK KONUM PİNGİ')">KONUM PİNGİ AT</button>
+            <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME & EKRAN BLOKAJI')">CİHAZI KİLİTLE</button>
+          </div>
+          <div id="remote-log" class="terminal-log">>> Uzaktan kontrol kanalı beklemede...</div>
+        </section>
+      </div>
 
-                    <div class="info-card">
-                        <h4>CİHAZ & Wİ-Fİ BİLGİSİ</h4>
-                        <div class="info-row"><span class="label">Cihaz Bilgisi:</span> Aktif Mobil Oturum Tespit Edildi</div>
-                        <div class="info-row"><span class="label">Wi-Fi Adları:</span><br>
-                            • TurkTelekom_TP39B8<br>
-                            • TurkTelekom_TP88F0<br>
-                            • Superonline_5G_9A12
-                        </div>
-                        <div class="info-row"><span class="label">Oturum Durumu:</span> Doğrulandı</div>
-                    </div>
-                </div>
-
-                <div class="section-title" style="color:#ff5555;">>> UZAKTAN KONTROL PANELİ (SİMÜLASYON)</div>
-                <div class="actions-grid">
-                    <button class="action-btn" onclick="fakeAction('Ses gönderiliyor...')">🔊 SES GÖNDER</button>
-                    <button class="action-btn" onclick="fakeAction('Telefonu kapat komutu iletiliyor...')">⏻ TELEFONU KAPAT</button>
-                    <button class="action-btn" onclick="fakeAction('Telefonu kitle komutu iletiliyor...')">🔒 TELEFONU KİTLE</button>
-                    <button class="action-btn" onclick="fakeAction('Kamera sızma bağlantısı deneniyor...')">📷 KAMERA SIZMA</button>
-                </div>
-                <div id="action-log"></div>
-
-                <button class="more-info-btn" onclick="startDeepInfoScan()">>> KURBANIN HAKKINDA BİRAZ DAHA BİLGİ</button>
-
-                <div id="deep-loader" class="terminal-loader">
-                    <div id="deep-log-text">> Kayıtlar taranıyor...</div>
-                    <div class="progress-bar-wrap">
-                        <div id="deep-progress" class="progress-bar"></div>
-                    </div>
-                    <div style="margin-top:6px; font-size:0.78rem; color:#00aa2b;">Kalan süre: <span id="deep-timer">10</span> saniye</div>
-                </div>
-
-                <div id="deep-info-result">
-                    <h4 style="color:#ff3333; margin-bottom:10px;">[!] EK KİMLİK KAYDI</h4>
-                    <div class="info-row"><span class="label">Adı:</span> İbrahim</div>
-                    <div class="info-row"><span class="label">Soyadı:</span> Aslan</div>
-                    <div class="info-row"><span class="label">Anne:</span> Suriyeli</div>
-                    <div class="info-row"><span class="label">Baba:</span> Türk</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- MEID SORGU -->
-        <div id="tab-meid" class="query-box">
-            <h3>[>] MEID SORGU MODÜLÜ</h3>
-            <div class="input-row">
-                <input type="text" id="meid-input" placeholder="MEID giriniz (son 3 rakam: 056)..." onkeypress="if(event.key==='Enter') startMeidScan()">
-                <button onclick="startMeidScan()">SORGULA</button>
-            </div>
-
-            <div id="meid-loader" class="terminal-loader">
-                <div id="meid-log-text">> MEID sinyali taranıyor...</div>
-                <div class="progress-bar-wrap">
-                    <div id="meid-progress" class="progress-bar"></div>
-                </div>
-            </div>
-
-            <div id="meid-results" class="results-container">
-                <div class="info-card">
-                    <h4>MEID SONUÇ EKRANI</h4>
-                    <div class="live-badge"><span class="red-dot"></span> CANLI KONUM</div>
-                    <div class="info-row"><span class="label">MEID Son 3 Rakam:</span> 056</div>
-                    <div class="info-row"><span class="label">Konum:</span> Şanlıurfa Haliliye Polatkan yakınları</div>
-                    <div class="info-row"><span class="label">Cihaz:</span> iPhone</div>
-                    <div class="info-row"><span class="label">Pil:</span> %77</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- DİĞER PLATFORMLAR -->
-        <div id="tab-generic" class="query-box">
-            <h3 id="generic-title">[>] PLATFORM SORGU MODÜLÜ</h3>
-            <div class="input-row">
-                <input type="text" id="generic-input" placeholder="Kullanıcı adı veya ID giriniz...">
-                <button onclick="fakeGenericScan()">SORGULA</button>
-            </div>
-            <div id="generic-msg" style="margin-top:14px; color:#ff5555; font-size:0.9rem;"></div>
-        </div>
+      <div class="footer">
+        ALEXIX SYSTEM v4.2 &bull; Sadece simülasyon / görsel arayüz amaçlıdır.
+      </div>
     </div>
+  </div>
 
-    <div id="toast"></div>
+  <script>
+    // MATRIX ARKA PLAN
+    const canvas = document.getElementById("matrix-bg");
+    const ctx = canvas.getContext("2d");
 
-    <script>
-        const canvas = document.getElementById('matrix-bg');
-        const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+    const chars = "01ALEXIX63SYSTEM#@$%&*";
+    const fontSize = 14;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(2, 8, 2, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff41";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
         }
-        resizeCanvas();
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 45);
 
-        const letters = '01ALEXIXSYSTEM63#*$@%&';
-        const fontSize = 14;
-        let drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
+    // GİRİŞ KONTROLÜ
+    function checkLogin() {
+      const pass = document.getElementById("login-pass").value.trim();
+      const err = document.getElementById("login-error");
+      if (pass === "fatih6363") {
+        err.textContent = "";
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("main-panel").classList.remove("hidden");
+      } else {
+        err.textContent = "[HATA] Erişim reddedildi. Geçersiz şifre.";
+      }
+    }
 
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#00ff41';
-            ctx.font = fontSize + 'px monospace';
+    document.getElementById("login-pass").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkLogin();
+    });
 
-            for (let i = 0; i < drops.length; i++) {
-                const text = letters.charAt(Math.floor(Math.random() * letters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
+    function logout() {
+      document.getElementById("main-panel").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("login-pass").value = "";
+    }
+
+    // SEKME GEÇİŞLERİ
+    function switchTab(name) {
+      ["insta", "meid", "remote"].forEach((t) => {
+        document.getElementById("section-" + t).classList.toggle("hidden", t !== name);
+        document.getElementById("tab-" + t).classList.toggle("active", t === name);
+      });
+    }
+
+    // TELEFON & SIFIRLAMA VERİTABANI
+    const PHONE_TELEMETRY_DB = {
+      currentNumber: "+90 543 862 89 18",
+      originalNumber: "+90 542 162 06 27",
+      factoryResetDetected: true,
+      resetTimestamp: "2026-12-26 19:40 UTC",
+      simSwapDetected: true,
+      previousSimTag: "SIM-ORIG-542",
+      activeSimTag: "SIM-NEW-543",
+      carrier: "Turkcell / Roaming Node",
+      deviceModel: "iPhone",
+      imeiStatus: "CLEAN / RE-PROVISIONED",
+      lastKnownArea: "Şanlıurfa / Haliliye - Polatkan yakını",
+      batteryLevel: "%77"
+    };
+
+    // İNSTA SORGU (20 SN SİMÜLASYON)
+    let instaTimer = null;
+    function startInstaScan() {
+      const target = document.getElementById("insta-input").value.trim().toLowerCase();
+      const logEl = document.getElementById("insta-log");
+      const bar = document.getElementById("insta-progress");
+      const resultEl = document.getElementById("insta-result");
+
+      if (instaTimer) clearInterval(instaTimer);
+      resultEl.innerHTML = "";
+      bar.style.width = "0%";
+
+      if (!target) {
+        logEl.textContent = "[UYARI] Lütfen bir kullanıcı adı girin.";
+        return;
+      }
+
+      const steps = [
+        ">> Hedef profil çözümleniyor: @" + target,
+        ">> Proxy tüneli kuruluyor [TR-NODE-04]...",
+        ">> Oturum meta verileri taranıyor...",
+        ">> Ağ ve konum izleri eşleştiriliyor...",
+        ">> Rapor derleniyor..."
+      ];
+
+      let elapsed = 0;
+      const totalSeconds = 20;
+      logEl.textContent = steps[0] + "\n";
+
+      instaTimer = setInterval(() => {
+        elapsed++;
+        const pct = Math.min(100, Math.round((elapsed / totalSeconds) * 100));
+        bar.style.width = pct + "%";
+
+        if (elapsed === 4) logEl.textContent += steps[1] + "\n";
+        if (elapsed === 8) logEl.textContent += steps[2] + "\n";
+        if (elapsed === 13) logEl.textContent += steps[3] + "\n";
+        if (elapsed === 17) logEl.textContent += steps[4] + "\n";
+        logEl.scrollTop = logEl.scrollHeight;
+
+        if (elapsed >= totalSeconds) {
+          clearInterval(instaTimer);
+          if (target === "mahir006363") {
+            resultEl.innerHTML = `
+              <div class="sim-report">
+                <span class="badge">EŞLEŞME BULUNDU</span>
+                <p><strong>HESAP:</strong> @mahir006363</p>
+                <p><strong>TAHMİNİ KONUM:</strong> Şanlıurfa / Haliliye - Polatkan yakını</p>
+                <p><strong>BAĞLI AĞ (Wi-Fi):</strong> Yerel Ev Ağı / 5GHz [SIMÜLASYON]</p>
+                <p><strong>DURUM:</strong> Aktif oturum doğrulandı</p>
+              </div>
+            `;
+          } else {
+            resultEl.innerHTML = `
+              <div class="sim-report">
+                <p><strong>HESAP:</strong> @${target}</p>
+                <p><strong>SONUÇ:</strong> Bu simülasyon düğümünde özel kayıt bulunamadı.</p>
+              </div>
+            `;
+          }
         }
-        setInterval(drawMatrix, 35);
+      }, 1000);
+    }
 
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
-        });
+    // MEID / NUMARA SORGU
+    let meidTimer = null;
+    function quickFill(val) {
+      document.getElementById("meid-input").value = val;
+    }
 
-        function checkLogin() {
-            const pass = document.getElementById('password-input').value.trim();
-            const err = document.getElementById('login-error');
-            if (pass === 'fatih6363') {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('main-panel').style.display = 'block';
-                showToast('HOŞ GELDİNİZ ALEXIX SYSTEM');
-            } else {
-                err.style.display = 'block';
-                setTimeout(() => err.style.display = 'none', 2500);
-            }
+    function startMeidScan() {
+      const raw = document.getElementById("meid-input").value.trim();
+      const clean = raw.replace(/\s+/g, "");
+      const logEl = document.getElementById("meid-log");
+      const bar = document.getElementById("meid-progress");
+      const resultEl = document.getElementById("meid-result");
+
+      if (meidTimer) clearInterval(meidTimer);
+      resultEl.innerHTML = "";
+      bar.style.width = "0%";
+
+      if (!clean) {
+        logEl.textContent = "[UYARI] Lütfen MEID veya telefon numarası girin.";
+        return;
+      }
+
+      logEl.textContent = ">> Donanım ve IMSI/SIM geçmişi sorgulanıyor: " + raw + "\n";
+      let pct = 0;
+      meidTimer = setInterval(() => {
+        pct += 20;
+        bar.style.width = pct + "%";
+
+        if (pct === 40) logEl.textContent += ">> Fabrika sıfırlama (WIPE) kayıtları kontrol ediliyor...\n";
+        if (pct === 80) logEl.textContent += ">> Eski/yeni SIM eşleşmesi çözülüyor...\n";
+        logEl.scrollTop = logEl.scrollHeight;
+
+        if (pct >= 100) {
+          clearInterval(meidTimer);
+          const matchesMeid = clean.endsWith("056");
+          const matchesCurrent = clean.includes("5438628918") || clean.endsWith("918");
+          const matchesOriginal = clean.includes("5421620627") || clean.endsWith("627");
+
+          if (matchesMeid || matchesCurrent || matchesOriginal) {
+            resultEl.innerHTML = `
+              <div class="sim-report">
+                <span class="badge">FABRİKA SIFIRLAMASI + YENİ SIM TESPİT EDİLDİ</span>
+                <p><strong>CİHAZ:</strong> ${PHONE_TELEMETRY_DB.deviceModel} (MEID sonu: 056)</p>
+                <p><strong>ORİJİNAL NUMARA:</strong> ${PHONE_TELEMETRY_DB.originalNumber} (${PHONE_TELEMETRY_DB.previousSimTag})</p>
+                <p><strong>ŞU ANKİ NUMARA:</strong> ${PHONE_TELEMETRY_DB.currentNumber} (${PHONE_TELEMETRY_DB.activeSimTag})</p>
+                <p><strong>DURUM:</strong> Telefon sıfırlanmış ve yeni hat takılmış</p>
+                <p><strong>SON SIFIRLAMA:</strong> ${PHONE_TELEMETRY_DB.resetTimestamp}</p>
+                <p><strong>OPERATÖR / IMEI:</strong> ${PHONE_TELEMETRY_DB.carrier} | ${PHONE_TELEMETRY_DB.imeiStatus}</p>
+                <p><strong>KONUM / PİL:</strong> ${PHONE_TELEMETRY_DB.lastKnownArea} | ${PHONE_TELEMETRY_DB.batteryLevel}</p>
+              </div>
+            `;
+          } else {
+            resultEl.innerHTML = `
+              <div class="sim-report">
+                <p><strong>GİRİŞ:</strong> ${raw}</p>
+                <p><strong>SONUÇ:</strong> Eşleşen cihaz veya sıfırlama kaydı bulunamadı.</p>
+              </div>
+            `;
+          }
         }
+      }, 300);
+    }
 
-        function switchTab(tabName, btn) {
-            document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.query-box').forEach(box => box.classList.remove('active'));
-
-            if (tabName === 'insta') {
-                document.getElementById('tab-insta').classList.add('active');
-            } else if (tabName === 'meid') {
-                document.getElementById('tab-meid').classList.add('active');
-            } else {
-                document.getElementById('tab-generic').classList.add('active');
-                document.getElementById('generic-title').innerText = '[>] ' + btn.innerText + ' MODÜLÜ';
-                document.getElementById('generic-msg').innerText = '';
-            }
-        }
-
-        let instaInterval;
-        function startInstaScan() {
-            const val = document.getElementById('insta-input').value.trim();
-            const loader = document.getElementById('insta-loader');
-            const results = document.getElementById('insta-results');
-            const deepResult = document.getElementById('deep-info-result');
-            const deepLoader = document.getElementById('deep-loader');
-
-            results.style.display = 'none';
-            deepResult.style.display = 'none';
-            deepLoader.style.display = 'none';
-
-            if (val !== 'mahir006363') {
-                showToast('[!] Kayıt bulunamadı.');
-                return;
-            }
-
-            clearInterval(instaInterval);
-            loader.style.display = 'block';
-            let timeLeft = 20;
-            const logText = document.getElementById('insta-log-text');
-            const progress = document.getElementById('insta-progress');
-            const timerSpan = document.getElementById('insta-timer');
-
-            const logs = [
-                '> Taranıyor... mahir006363',
-                '> Bağlantı düğümleri kontrol ediliyor...',
-                '> Wi-Fi sinyalleri okunuyor...',
-                '> Cihaz oturumu doğrulanıyor...',
-                '> Canlı konum kilidi alınıyor...'
-            ];
-
-            timerSpan.innerText = timeLeft;
-            progress.style.width = '0%';
-            logText.innerText = logs[0];
-
-            instaInterval = setInterval(() => {
-                timeLeft--;
-                timerSpan.innerText = timeLeft;
-                progress.style.width = (((20 - timeLeft) / 20) * 100) + '%';
-                const idx = Math.min(Math.floor(((20 - timeLeft) / 20) * logs.length), logs.length - 1);
-                logText.innerText = logs[idx];
-
-                if (timeLeft <= 0) {
-                    clearInterval(instaInterval);
-                    loader.style.display = 'none';
-                    results.style.display = 'block';
-                    showToast('Tarama tamamlandı.');
-                }
-            }, 1000);
-        }
-
-        let deepInterval;
-        function startDeepInfoScan() {
-            const loader = document.getElementById('deep-loader');
-            const result = document.getElementById('deep-info-result');
-            result.style.display = 'none';
-            loader.style.display = 'block';
-
-            clearInterval(deepInterval);
-            let timeLeft = 10;
-            const progress = document.getElementById('deep-progress');
-            const timerSpan = document.getElementById('deep-timer');
-            const logText = document.getElementById('deep-log-text');
-
-            timerSpan.innerText = timeLeft;
-            progress.style.width = '0%';
-            logText.innerText = '> Ek kayıtlar taranıyor...';
-
-            deepInterval = setInterval(() => {
-                timeLeft--;
-                timerSpan.innerText = timeLeft;
-                progress.style.width = (((10 - timeLeft) / 10) * 100) + '%';
-                if (timeLeft === 5) logText.innerText = '> Kimlik eşleştirmesi çözülüyor...';
-
-                if (timeLeft <= 0) {
-                    clearInterval(deepInterval);
-                    loader.style.display = 'none';
-                    result.style.display = 'block';
-                    showToast('Ek bilgi yüklendi.');
-                }
-            }, 1000);
-        }
-
-        function startMeidScan() {
-            const val = document.getElementById('meid-input').value.trim();
-            const loader = document.getElementById('meid-loader');
-            const results = document.getElementById('meid-results');
-            results.style.display = 'none';
-
-            if (!val.endsWith('056')) {
-                showToast('[!] Eşleşme bulunamadı.');
-                return;
-            }
-
-            loader.style.display = 'block';
-            const progress = document.getElementById('meid-progress');
-            progress.style.width = '0%';
-            let p = 0;
-
-            const interval = setInterval(() => {
-                p += 20;
-                progress.style.width = p + '%';
-                if (p >= 100) {
-                    clearInterval(interval);
-                    loader.style.display = 'none';
-                    results.style.display = 'block';
-                    showToast('MEID kaydı bulundu.');
-                }
-            }, 350);
-        }
-
-        function fakeAction(msg) {
-            const log = document.getElementById('action-log');
-            log.innerText = '> ' + msg;
-            showToast(msg);
-            setTimeout(() => {
-                log.innerText = '> [SİMÜLASYON] Komut kuyruğa alındı (canlı işlem kapalı).';
-            }, 2200);
-        }
-
-        function fakeGenericScan() {
-            document.getElementById('generic-msg').innerText = '> [!] Bu modül için tanımlı kayıt yok.';
-        }
-
-        function showToast(text) {
-            const toast = document.getElementById('toast');
-            toast.innerText = text;
-            toast.style.display = 'block';
-            setTimeout(() => toast.style.display = 'none', 2800);
-        }
-    </script>
+    // UZAKTAN KONTROL
+    function runRemoteAction(actionName) {
+      const logEl = document.getElementById("remote-log");
+      const now = new Date().toLocaleTimeString("tr-TR");
+      logEl.textContent += `[${now}] >> KOMUT GÖNDERİLDİ: ${actionName} [TAMAMLANDI - SİMÜLASYON]\n`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+  </script>
 </body>
 </html>
