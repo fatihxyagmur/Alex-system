@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALEXIX SYSTEM v4.7 // ACCESS TERMINAL</title>
+  <title>ALEXIX SYSTEM v4.8 // ACCESS TERMINAL</title>
   <style>
     * {
       margin: 0;
@@ -19,7 +19,6 @@
       min-height: 100vh;
     }
 
-    /* Hafif CRT tarama çizgisi */
     body::after {
       content: "";
       position: fixed;
@@ -44,7 +43,6 @@
       opacity: 0.28;
     }
 
-    /* KORKUNÇ HACKER AÇILIŞ ANİMASYONU */
     #boot-overlay {
       position: fixed;
       inset: 0;
@@ -385,7 +383,6 @@
 <body>
   <canvas id="matrix-bg"></canvas>
 
-  <!-- KORKUNÇ HACKER AÇILIŞ EKRANI -->
   <div id="boot-overlay">
     <button class="skip-btn" onclick="finishBoot()">ATLA [ESC]</button>
     <div class="skull-box">
@@ -407,11 +404,10 @@
   </div>
 
   <div class="container">
-    <!-- GİRİŞ EKRANI -->
     <div id="login-screen" class="box">
       <div class="header">
         <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
-        <div class="sub">v4.7 ENCRYPTED ACCESS &bull; AUTH REQUIRED</div>
+        <div class="sub">v4.8 ENCRYPTED ACCESS &bull; AUTH REQUIRED</div>
       </div>
       <label for="login-pass">ERİŞİM ŞİFRESİ:</label>
       <input type="password" id="login-pass" autocomplete="off">
@@ -420,7 +416,6 @@
       <div class="status-line">Bağlantı: TLS 1.3 &bull; Kanal: SECURE-GATE</div>
     </div>
 
-    <!-- ANA PANEL -->
     <div id="main-panel" class="hidden">
       <div class="box">
         <div class="header">
@@ -436,7 +431,6 @@
           <button class="btn-danger" onclick="logout()">ÇIKIŞ</button>
         </div>
 
-        <!-- 1. İNSTA SORGU -->
         <section id="section-insta">
           <h2>INSTAGRAM VERİ TARAMA</h2>
           <p class="status-line">Hedef kullanıcı adı girin.</p>
@@ -449,7 +443,6 @@
           <div id="insta-result"></div>
         </section>
 
-        <!-- 2. ÇOKLU PLATFORM TARAMA -->
         <section id="section-platforms" class="hidden">
           <h2>ÇOKLU PLATFORM İSTİHBARAT</h2>
           <p class="status-line">Platform seçin ve hedef girin.</p>
@@ -470,7 +463,6 @@
           <div id="plat-result"></div>
         </section>
 
-        <!-- 3. MEID / TELEFON -->
         <section id="section-meid" class="hidden">
           <h2>MEID / NUMARA &amp; SIM ANALİZİ</h2>
           <p class="status-line">Cihaz kimliği veya hat bilgisi girin.</p>
@@ -483,7 +475,6 @@
           <div id="meid-result"></div>
         </section>
 
-        <!-- 4. UZAKTAN KONTROL -->
         <section id="section-remote" class="hidden">
           <h2>UZAKTAN MÜDAHALE MODÜLÜ</h2>
           <p class="status-line">Komutlar şifreli oturum günlüğüne işlenir.</p>
@@ -499,12 +490,11 @@
         </section>
       </div>
 
-      <div class="footer">ALEXIX SYSTEM v4.7</div>
+      <div class="footer">ALEXIX SYSTEM v4.8</div>
     </div>
   </div>
 
   <script>
-    // KORKUNÇ HACKER AÇILIŞ SEKANSI
     const bootMessages = [
       "[!] BYPASSING FIREWALL... OK",
       "[!] INJECTING PAYLOAD -> 0xDEAD63FF",
@@ -539,7 +529,6 @@
       }
     }, 550);
 
-    // YEŞİL MATRIX ARKA PLAN
     const canvas = document.getElementById("matrix-bg");
     const ctx = canvas.getContext("2d");
     let columns = 0;
@@ -641,8 +630,8 @@
     const INSTA_DB = {
       mahir006363: {
         badge: "EŞLEŞME BULUNDU",
-        firstName: "Mahir",
-        lastName: "—",
+        firstName: "İbrahim",
+        lastName: "Aslan",
         nationality: "Türkiye",
         handle: "@mahir006363",
         location: TARGET_LOCATION,
