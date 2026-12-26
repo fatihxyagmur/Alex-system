@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALEXIX SYSTEM v4.2 // ACCESS TERMINAL</title>
+  <title>ALEXIX SYSTEM v4.5 // ACCESS TERMINAL</title>
   <style>
     * {
       margin: 0;
@@ -13,103 +13,116 @@
     }
 
     body {
-      background-color: #020802;
-      color: #00ff41;
+      background: radial-gradient(circle at top, #140624 0%, #050908 55%, #020403 100%);
+      color: #00ff66;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
     #matrix-bg {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: -1;
-      opacity: 0.22;
+      opacity: 0.18;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px;
       position: relative;
       z-index: 1;
     }
 
     .box {
-      background: rgba(2, 16, 4, 0.92);
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 18px rgba(0, 255, 65, 0.22);
-      padding: 22px;
-      border-radius: 6px;
+      background: rgba(7, 10, 18, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.75);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.2), inset 0 0 18px rgba(0, 255, 102, 0.06);
+      padding: 20px;
+      border-radius: 10px;
       margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      letter-spacing: 1px;
-      text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+      backdrop-filter: blur(8px);
     }
 
     .header {
       text-align: center;
-      border-bottom: 1px dashed #00ff41;
+      border-bottom: 1px dashed rgba(168, 85, 247, 0.55);
       padding-bottom: 14px;
       margin-bottom: 18px;
     }
 
+    h1 {
+      font-size: 24px;
+      color: #e9d5ff;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.85);
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #00ff88;
+      margin-bottom: 6px;
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+    }
+
     .sub {
-      color: #7cff9c;
-      font-size: 13px;
+      color: #c084fc;
+      font-size: 12px;
       margin-top: 6px;
+      letter-spacing: 1px;
     }
 
     input[type="text"],
-    input[type="password"] {
+    input[type="password"],
+    select {
       width: 100%;
-      background: #010a02;
-      border: 1px solid #00ff41;
-      color: #00ff41;
+      background: #060911;
+      border: 1px solid #a855f7;
+      color: #00ff88;
       padding: 12px;
       font-size: 15px;
       margin: 10px 0 12px;
-      border-radius: 4px;
+      border-radius: 6px;
       outline: none;
     }
 
-    input:focus {
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.45);
+    input:focus, select:focus {
+      border-color: #00ff88;
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
     }
 
     button {
-      background: #002b0b;
-      color: #00ff41;
-      border: 1px solid #00ff41;
-      padding: 11px 16px;
-      font-size: 14px;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.45), rgba(0, 120, 60, 0.35));
+      color: #f3e8ff;
+      border: 1px solid #c084fc;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      border-radius: 4px;
+      border-radius: 6px;
       transition: 0.2s;
       margin: 4px 4px 4px 0;
     }
 
     button:hover {
-      background: #00ff41;
-      color: #020802;
-      box-shadow: 0 0 12px #00ff41;
+      background: #00ff88;
+      color: #05080b;
+      border-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.75);
     }
 
     .btn-danger {
       border-color: #ff4757;
-      color: #ff6b81;
-      background: #220407;
+      color: #ff9aa2;
+      background: rgba(120, 10, 25, 0.35);
     }
 
     .btn-danger:hover {
       background: #ff4757;
       color: #fff;
-      box-shadow: 0 0 12px #ff4757;
+      box-shadow: 0 0 14px rgba(255, 71, 87, 0.75);
     }
 
     .hidden {
@@ -119,93 +132,130 @@
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 16px;
     }
 
     .tab-btn.active {
-      background: #00ff41;
-      color: #020802;
+      background: linear-gradient(135deg, #a855f7, #00ff88);
+      color: #05080b;
+      border-color: #00ff88;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .plat-card {
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: rgba(17, 12, 32, 0.8);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: #e9d5ff;
+      cursor: pointer;
+    }
+
+    .plat-card.active {
+      border-color: #00ff88;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+      color: #00ff88;
     }
 
     .progress-wrap {
       width: 100%;
-      height: 16px;
-      border: 1px solid #00ff41;
-      background: #010a02;
+      height: 14px;
+      border: 1px solid #a855f7;
+      background: #050810;
       margin: 12px 0;
-      border-radius: 3px;
+      border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #008f23, #00ff41);
+      background: linear-gradient(90deg, #9333ea, #00ff88);
       transition: width 0.25s linear;
     }
 
     .terminal-log {
-      background: #010701;
-      border: 1px solid #0b5d1e;
+      background: #04070d;
+      border: 1px solid rgba(168, 85, 247, 0.45);
       padding: 12px;
-      min-height: 95px;
-      max-height: 220px;
+      min-height: 85px;
+      max-height: 190px;
       overflow-y: auto;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.5;
       margin-top: 10px;
+      border-radius: 6px;
       white-space: pre-wrap;
+      color: #86efac;
     }
 
     .sim-report {
-      border: 1px solid #00ff41;
-      background: rgba(0, 40, 10, 0.58);
+      border: 1px solid #00ff88;
+      background: linear-gradient(160deg, rgba(24, 11, 46, 0.82), rgba(4, 28, 17, 0.78));
       padding: 15px;
       margin-top: 14px;
-      border-radius: 4px;
+      border-radius: 8px;
       line-height: 1.65;
-      font-size: 14px;
+      font-size: 13px;
+      color: #dcfce7;
     }
 
-    .sim-report .badge {
+    .badge {
       display: inline-block;
-      background: #ff4757;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
       color: #fff;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 3px;
-      margin-bottom: 8px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
       font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
     }
 
     .wifi-table {
       width: 100%;
+      min-width: 520px;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .wifi-table th, .wifi-table td {
-      border: 1px solid #0b5d1e;
+      border: 1px solid rgba(168, 85, 247, 0.4);
       padding: 7px 9px;
       text-align: left;
     }
 
     .wifi-table th {
-      background: rgba(0, 255, 65, 0.12);
+      background: rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
 
     .status-line {
       font-size: 12px;
-      color: #7cff9c;
+      color: #d8b4fe;
       margin-top: 6px;
     }
 
@@ -218,8 +268,8 @@
     .footer {
       text-align: center;
       font-size: 11px;
-      color: #4aa962;
-      margin-top: 18px;
+      color: #a855f7;
+      margin-top: 14px;
     }
   </style>
 </head>
@@ -231,13 +281,13 @@
     <div id="login-screen" class="box">
       <div class="header">
         <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
-        <div class="sub">v4.2 ENCRYPTED ACCESS NODE &bull; AUTH REQUIRED</div>
+        <div class="sub">v4.5 ENCRYPTED ACCESS &bull; AUTH REQUIRED</div>
       </div>
       <label for="login-pass">ERİŞİM ŞİFRESİ:</label>
       <input type="password" id="login-pass" autocomplete="off">
       <button onclick="checkLogin()">SİSTEME GİRİŞ YAP</button>
       <div id="login-error" class="error"></div>
-      <div class="status-line">Bağlantı: TLS 1.3 &bull; Carrier Sync: Türk Telekom Core</div>
+      <div class="status-line">Bağlantı: TLS 1.3 &bull; Kanal: SECURE-GATE</div>
     </div>
 
     <!-- ANA PANEL -->
@@ -245,95 +295,113 @@
       <div class="box">
         <div class="header">
           <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
-          <div class="sub">AKTİF OTURUM: ADMIN &bull; NODE: TR-63 &bull; ŞEBEKE: TÜRK TELEKOM</div>
+          <div class="sub">OTURUM: ADMIN &bull; KANAL: SECURE-GATE &bull; DURUM: AKTİF</div>
         </div>
 
         <div class="tabs">
           <button class="tab-btn active" id="tab-insta" onclick="switchTab('insta')">İNSTA SORGU</button>
-          <button class="tab-btn" id="tab-meid" onclick="switchTab('meid')">MEID / TELEFON SORGU</button>
+          <button class="tab-btn" id="tab-platforms" onclick="switchTab('platforms')">SOSYAL AĞLAR</button>
+          <button class="tab-btn" id="tab-meid" onclick="switchTab('meid')">MEID / TELEFON</button>
           <button class="tab-btn" id="tab-remote" onclick="switchTab('remote')">UZAKTAN KONTROL</button>
           <button class="btn-danger" onclick="logout()">ÇIKIŞ</button>
         </div>
 
-        <!-- İNSTA SORGU -->
+        <!-- 1. İNSTA SORGU (SADECE SOSYAL / KONUM / Wi-Fi) -->
         <section id="section-insta">
           <h2>INSTAGRAM VERİ TARAMA</h2>
-          <p class="status-line">Hedef kullanıcı adı girin ve taramayı başlatın.</p>
+          <p class="status-line">Hedef kullanıcı adı girin (mahir006363 / ibrahim).</p>
           <input type="text" id="insta-input" autocomplete="off">
           <button onclick="startInstaScan()">TARAMAYI BAŞLAT</button>
           <div class="progress-wrap">
             <div id="insta-progress" class="progress-bar"></div>
           </div>
-          <div id="insta-log" class="terminal-log">&gt;&gt; Sistem hazır. Hedef bekleniyor...</div>
+          <div id="insta-log" class="terminal-log">&gt;&gt; Instagram tarama modülü hazır.</div>
           <div id="insta-result"></div>
         </section>
 
-        <!-- MEID / TELEFON SORGU -->
+        <!-- 2. ÇOKLU PLATFORM TARAMA -->
+        <section id="section-platforms" class="hidden">
+          <h2>ÇOKLU PLATFORM İSTİHBARAT</h2>
+          <p class="status-line">Platform seçin ve kullanıcı adı / ID sorgulayın.</p>
+          <div class="platform-grid" id="platform-cards">
+            <div class="plat-card active" data-plat="TikTok" onclick="selectPlatform(this)">TikTok</div>
+            <div class="plat-card" data-plat="WhatsApp" onclick="selectPlatform(this)">WhatsApp</div>
+            <div class="plat-card" data-plat="Telegram" onclick="selectPlatform(this)">Telegram</div>
+            <div class="plat-card" data-plat="Discord" onclick="selectPlatform(this)">Discord</div>
+            <div class="plat-card" data-plat="X / Twitter" onclick="selectPlatform(this)">X / Twitter</div>
+            <div class="plat-card" data-plat="Snapchat" onclick="selectPlatform(this)">Snapchat</div>
+          </div>
+          <input type="text" id="plat-input" autocomplete="off">
+          <button onclick="startPlatformScan()">PLATFORMU TARA</button>
+          <div class="progress-wrap">
+            <div id="plat-progress" class="progress-bar"></div>
+          </div>
+          <div id="plat-log" class="terminal-log">&gt;&gt; Seçili platform: TikTok</div>
+          <div id="plat-result"></div>
+        </section>
+
+        <!-- 3. MEID / TELEFON (TÜRK TELEKOM + SIFIRLAMA + HAT GEÇMİŞİ) -->
         <section id="section-meid" class="hidden">
           <h2>MEID / NUMARA &amp; SIM ANALİZİ</h2>
-          <p class="status-line">MEID veya telefon numarası girin.</p>
+          <p class="status-line">MEID veya numara girin (056, +90 543 862 89 18, +90 542 162 06 27).</p>
           <input type="text" id="meid-input" autocomplete="off">
           <button onclick="startMeidScan()">CİHAZI SORGULA</button>
           <div class="progress-wrap">
             <div id="meid-progress" class="progress-bar"></div>
           </div>
-          <div id="meid-log" class="terminal-log">&gt;&gt; Türk Telekom HLR / IMSI veritabanı hazır...</div>
+          <div id="meid-log" class="terminal-log">&gt;&gt; Türk Telekom HLR / IMSI veritabanı hazır.</div>
           <div id="meid-result"></div>
         </section>
 
-        <!-- UZAKTAN KONTROL -->
+        <!-- 4. UZAKTAN KONTROL -->
         <section id="section-remote" class="hidden">
           <h2>UZAKTAN MÜDAHALE MODÜLÜ</h2>
-          <p class="status-line">Hedef cihaz üzerindeki komutlar günlüğe kaydedilir.</p>
+          <p class="status-line">Komutlar şifreli oturum günlüğüne işlenir.</p>
           <div class="grid-2">
             <button onclick="runRemoteAction('ÖN / ARKA KAMERA BAĞLANTISI')">KAMERA ERİŞİMİ</button>
-            <button onclick="runRemoteAction('MİKROFON SES DİNLEME / KAYIT')">SES KAYDI BAŞLAT</button>
+            <button onclick="runRemoteAction('MİKROFON SES KAYDI')">SES KAYDI BAŞLAT</button>
             <button onclick="runRemoteAction('GPS ANLIK KONUM PİNGİ')">KONUM PİNGİ AT</button>
-            <button onclick="runRemoteAction('YAKIN Wi-Fi SSID / BSSID TARAMASI')">Wi-Fi AĞLARINI TARA</button>
-            <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME &amp; EKRAN BLOKAJI')">CİHAZI KİLİTLE</button>
+            <button onclick="runRemoteAction('YAKIN Wi-Fi SSID TARAMASI')">Wi-Fi AĞLARINI TARA</button>
+            <button onclick="runRemoteAction('OTURUM ÇEREZ TEMİZLİĞİ')">OTURUMU DÜŞÜR</button>
+            <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME &amp; BLOKAJ')">CİHAZI KİLİTLE</button>
           </div>
-          <div id="remote-log" class="terminal-log">&gt;&gt; Uzaktan kontrol kanalı beklemede...</div>
+          <div id="remote-log" class="terminal-log">&gt;&gt; Uzaktan kontrol kanalı beklemede.</div>
         </section>
       </div>
 
-      <div class="footer">
-        ALEXIX SYSTEM v4.2 &bull; TÜRK TELEKOM TELEMETRİ KATMANI
-      </div>
+      <div class="footer">ALEXIX SYSTEM v4.5</div>
     </div>
   </div>
 
   <script>
     const canvas = document.getElementById("matrix-bg");
     const ctx = canvas.getContext("2d");
+    let columns = 0;
+    let drops = [];
+    const fontSize = 14;
+    const chars = "01ALEXIX63#@$%&*";
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array(columns).fill(1);
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    const chars = "01ALEXIX63SYSTEM#@$%&*";
-    const fontSize = 14;
-    let columns = Math.floor(canvas.width / fontSize);
-    let drops = Array(columns).fill(1);
-
-    function drawMatrix() {
-      ctx.fillStyle = "rgba(2, 8, 2, 0.08)";
+    setInterval(() => {
+      ctx.fillStyle = "rgba(5, 8, 16, 0.1)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff41";
+      ctx.fillStyle = "#a855f7";
       ctx.font = fontSize + "px monospace";
-
       for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
-    }
-    setInterval(drawMatrix, 45);
+    }, 48);
 
     function checkLogin() {
       const pass = document.getElementById("login-pass").value.trim();
@@ -343,11 +411,11 @@
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("main-panel").classList.remove("hidden");
       } else {
-        err.textContent = "[HATA] Erişim reddedildi. Geçersiz şifre.";
+        err.textContent = "[HATA] Erişim reddedildi.";
       }
     }
 
-    document.getElementById("login-pass").addEventListener("keydown", function (e) {
+    document.getElementById("login-pass").addEventListener("keydown", (e) => {
       if (e.key === "Enter") checkLogin();
     });
 
@@ -358,159 +426,183 @@
     }
 
     function switchTab(name) {
-      ["insta", "meid", "remote"].forEach((t) => {
+      ["insta", "platforms", "meid", "remote"].forEach((t) => {
         document.getElementById("section-" + t).classList.toggle("hidden", t !== name);
         document.getElementById("tab-" + t).classList.toggle("active", t === name);
       });
     }
 
+    let selectedPlatform = "TikTok";
+    function selectPlatform(el) {
+      document.querySelectorAll(".plat-card").forEach((c) => c.classList.remove("active"));
+      el.classList.add("active");
+      selectedPlatform = el.dataset.plat;
+      document.getElementById("plat-log").textContent = ">> Seçili platform: " + selectedPlatform;
+    }
+
     const WIFI_NODES = [
-      { ssid: "TurkTelekom_5G_6304", bssid: "A4:2B:8C:63:04:11", band: "5 GHz (Ch 36)", rssi: "-54 dBm", sec: "WPA3-SAE", role: "Birincil Bağlantı" },
-      { ssid: "Haliliye_Fiber_2.4G", bssid: "D8:47:32:98:06:28", band: "2.4 GHz (Ch 6)", rssi: "-66 dBm", sec: "WPA2-PSK", role: "Yedek Ev Ağı" },
-      { ssid: "Polatkan_Mesh_Node", bssid: "70:3A:0E:56:19:F2", band: "5 GHz (Ch 149)", rssi: "-73 dBm", sec: "WPA2/WPA3", role: "Yakın Erişim Noktası" }
+      { ssid: "TurkTelekom_5G_6304", bssid: "A4:2B:8C:63:04:11", band: "5 GHz (Ch 36)", rssi: "-54 dBm", sec: "WPA3-SAE", role: "Birincil" },
+      { ssid: "Haliliye_Fiber_2.4G", bssid: "D8:47:32:98:06:28", band: "2.4 GHz (Ch 6)", rssi: "-66 dBm", sec: "WPA2-PSK", role: "Yedek" },
+      { ssid: "Polatkan_Mesh_Node", bssid: "70:3A:0E:56:19:F2", band: "5 GHz (Ch 149)", rssi: "-73 dBm", sec: "WPA2/WPA3", role: "Yakın" }
     ];
-
-    const PHONE_TELEMETRY_DB = {
-      currentNumber: "+90 543 862 89 18",
-      originalNumber: "+90 542 162 06 27",
-      resetTimestamp: "2026-12-26 19:40 UTC",
-      previousSimTag: "TT-SIM-ORIG-542 (ICCID: 899003...627)",
-      activeSimTag: "TT-SIM-NEW-543 (ICCID: 899003...918)",
-      carrier: "Türk Telekom (MCC 286 / MNC 03)",
-      cellInfo: "4G+ LTE Band 3 &bull; LAC: 6304 &bull; CID: 09806",
-      deviceModel: "iPhone",
-      imeiStatus: "CLEAN / RE-PROVISIONED (TAC: 356812)",
-      lastKnownArea: "Şanlıurfa / Haliliye - Polatkan yakını",
-      batteryLevel: "%77 (Deşarjda)"
-    };
-
-    const PROFILES_DB = {
-      mahir006363: {
-        displayName: "Mahir // 63",
-        handle: "@mahir006363",
-        badge: "EŞLEŞME BULUNDU",
-        location: "Şanlıurfa / Haliliye - Polatkan yakını",
-        ip: "88.241.63.104 (Türk Telekom FTTH)",
-        lastSeen: "2026-12-26 20:11 UTC",
-        status: "Aktif oturum doğrulandı",
-        linkedPhone: "+90 543 862 89 18",
-        notes: "Sıfırlama sonrası yeni oturum çerezi algılandı."
-      },
-      ibrahim: {
-        displayName: "İbrahim",
-        handle: "@ibrahim_63_node",
-        badge: "İLİŞKİLİ KAYIT BULUNDU",
-        location: "Şanlıurfa / Haliliye - Ahmet Yesevi / Polatkan hattı",
-        ip: "78.186.98.63 (Türk Telekom Mobil / 4.5G)",
-        lastSeen: "2026-12-26 19:54 UTC",
-        status: "Çift cihaz / ortak Wi-Fi izi tespit edildi",
-        linkedPhone: "+90 542 162 06 27 (Eski eşleşme)",
-        notes: "Cihaz sıfırlanmadan önce aynı SSID grubunda oturum açmış; son mesajlaşma ve cihaz transferi logu mevcut."
-      }
-    };
 
     function renderWifiTable() {
       return `
-        <table class="wifi-table">
-          <thead>
-            <tr>
-              <th>SSID (Wi-Fi Adı)</th>
-              <th>BSSID</th>
-              <th>Bant / Kanal</th>
-              <th>Sinyal</th>
-              <th>Durum</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${WIFI_NODES.map(w => `
-              <tr>
-                <td><strong>${w.ssid}</strong></td>
-                <td>${w.bssid}</td>
-                <td>${w.band}</td>
-                <td>${w.rssi}</td>
-                <td>${w.role} (${w.sec})</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="wifi-table">
+            <thead>
+              <tr><th>SSID</th><th>BSSID</th><th>Bant</th><th>Sinyal</th><th>Durum</th></tr>
+            </thead>
+            <tbody>
+              ${WIFI_NODES.map((w) => `
+                <tr>
+                  <td><strong>${w.ssid}</strong></td>
+                  <td>${w.bssid}</td>
+                  <td>${w.band}</td>
+                  <td>${w.rssi}</td>
+                  <td>${w.role} (${w.sec})</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
       `;
     }
+
+    const INSTA_DB = {
+      mahir006363: {
+        badge: "EŞLEŞME BULUNDU",
+        name: "Mahir",
+        handle: "@mahir006363",
+        location: "Şanlıurfa / Haliliye - Polatkan yakını",
+        ip: "88.241.63.104",
+        lastSeen: "2026-12-26 20:11 UTC",
+        session: "Aktif oturum doğrulandı",
+        note: "Sıfırlama sonrası yeni oturum çerezi algılandı."
+      },
+      ibrahim: {
+        badge: "İLİŞKİLİ KAYIT BULUNDU",
+        name: "İbrahim",
+        handle: "@ibrahim_node",
+        location: "Şanlıurfa / Haliliye - Polatkan hattı",
+        ip: "78.186.98.63",
+        lastSeen: "2026-12-26 19:54 UTC",
+        session: "Ortak Wi-Fi / oturum geçişi tespit edildi",
+        note: "Cihaz sıfırlanmadan önce aynı SSID grubunda aktif kaydı bulunuyor."
+      }
+    };
 
     let instaTimer = null;
     function startInstaScan() {
       const target = document.getElementById("insta-input").value.trim().toLowerCase();
       const logEl = document.getElementById("insta-log");
       const bar = document.getElementById("insta-progress");
-      const resultEl = document.getElementById("insta-result");
-
+      const resEl = document.getElementById("insta-result");
       if (instaTimer) clearInterval(instaTimer);
-      resultEl.innerHTML = "";
+      resEl.innerHTML = "";
       bar.style.width = "0%";
-
       if (!target) {
-        logEl.textContent = "[UYARI] Lütfen bir kullanıcı adı girin.";
+        logEl.textContent = "[UYARI] Kullanıcı adı girin.";
         return;
       }
 
       const steps = [
-        ">> Hedef profil çözümleniyor: " + target,
-        ">> Türk Telekom ASN / Proxy tüneli kuruluyor [TR-63-TT]...",
-        ">> Oturum meta verileri ve cihaz parmak izi taranıyor...",
-        ">> Yakın Wi-Fi SSID/BSSID kayıtları eşleştiriliyor...",
-        ">> Rapor derleniyor..."
+        ">> Profil çözümleniyor: @" + target,
+        ">> Proxy tüneli açılıyor...",
+        ">> Oturum izleri ve çerezler taranıyor...",
+        ">> Yakın Wi-Fi SSID/BSSID eşleştiriliyor...",
+        ">> Rapor hazırlanıyor..."
       ];
-
       let elapsed = 0;
-      const totalSeconds = 20;
+      const total = 20;
       logEl.textContent = steps[0] + "\n";
 
       instaTimer = setInterval(() => {
         elapsed++;
-        const pct = Math.min(100, Math.round((elapsed / totalSeconds) * 100));
-        bar.style.width = pct + "%";
-
+        bar.style.width = Math.min(100, Math.round((elapsed / total) * 100)) + "%";
         if (elapsed === 4) logEl.textContent += steps[1] + "\n";
         if (elapsed === 8) logEl.textContent += steps[2] + "\n";
         if (elapsed === 13) logEl.textContent += steps[3] + "\n";
         if (elapsed === 17) logEl.textContent += steps[4] + "\n";
         logEl.scrollTop = logEl.scrollHeight;
 
-        if (elapsed >= totalSeconds) {
+        if (elapsed >= total) {
           clearInterval(instaTimer);
+          let p = null;
+          if (target === "mahir006363") p = INSTA_DB.mahir006363;
+          else if (target.includes("ibrahim") || target.includes("ibharim")) p = { ...INSTA_DB.ibrahim, handle: "@" + target };
 
-          let profile = null;
-          if (target === "mahir006363") {
-            profile = PROFILES_DB.mahir006363;
-          } else if (target.includes("ibrahim") || target.includes("ibharim")) {
-            profile = Object.assign({}, PROFILES_DB.ibrahim, { handle: "@" + target });
-          }
-
-          if (profile) {
-            resultEl.innerHTML = `
+          if (p) {
+            resEl.innerHTML = `
               <div class="sim-report">
-                <span class="badge">${profile.badge}</span>
-                <p><strong>AD / KAYIT:</strong> ${profile.displayName} (${profile.handle})</p>
-                <p><strong>TAHMİNİ KONUM:</strong> ${profile.location}</p>
-                <p><strong>IP / ISS:</strong> ${profile.ip}</p>
-                <p><strong>SON GÖRÜLME:</strong> ${profile.lastSeen}</p>
-                <p><strong>İLİŞKİLİ HAT:</strong> ${profile.linkedPhone}</p>
-                <p><strong>DURUM:</strong> ${profile.status}</p>
-                <p><strong>ANALİZ NOTU:</strong> ${profile.notes}</p>
-                <p style="margin-top:10px;"><strong>TESPİT EDİLEN Wi-Fi AĞLARI:</strong></p>
+                <span class="badge">${p.badge}</span>
+                <p><strong>HESAP:</strong> ${p.name} (${p.handle})</p>
+                <p><strong>KONUM:</strong> ${p.location}</p>
+                <p><strong>IP:</strong> ${p.ip}</p>
+                <p><strong>SON GÖRÜLME:</strong> ${p.lastSeen}</p>
+                <p><strong>DURUM:</strong> ${p.session}</p>
+                <p><strong>NOT:</strong> ${p.note}</p>
+                <p style="margin-top:8px;"><strong>TESPİT EDİLEN Wi-Fi AĞLARI:</strong></p>
                 ${renderWifiTable()}
               </div>
             `;
           } else {
-            resultEl.innerHTML = `
-              <div class="sim-report">
-                <p><strong>HESAP:</strong> @${target}</p>
-                <p><strong>SONUÇ:</strong> Kayıt bulunamadı.</p>
-              </div>
-            `;
+            resEl.innerHTML = `<div class="sim-report"><p><strong>@${target}</strong> için kayıt bulunamadı.</p></div>`;
           }
         }
       }, 1000);
     }
+
+    let platTimer = null;
+    function startPlatformScan() {
+      const q = document.getElementById("plat-input").value.trim();
+      const logEl = document.getElementById("plat-log");
+      const bar = document.getElementById("plat-progress");
+      const resEl = document.getElementById("plat-result");
+      if (platTimer) clearInterval(platTimer);
+      resEl.innerHTML = "";
+      bar.style.width = "0%";
+      if (!q) {
+        logEl.textContent = "[UYARI] Hedef girin.";
+        return;
+      }
+
+      let pct = 0;
+      logEl.textContent = `>> ${selectedPlatform} üzerinde "${q}" aranıyor...\n`;
+      platTimer = setInterval(() => {
+        pct += 25;
+        bar.style.width = pct + "%";
+        if (pct === 50) logEl.textContent += ">> Açık profil ve oturum parmak izi kontrol ediliyor...\n";
+        if (pct >= 100) {
+          clearInterval(platTimer);
+          const lower = q.toLowerCase();
+          const hit = lower.includes("mahir") || lower.includes("ibrahim") || lower.includes("ibharim") || lower.includes("056");
+          resEl.innerHTML = `
+            <div class="sim-report">
+              <span class="badge">${selectedPlatform.toUpperCase()} ANALİZİ</span>
+              <p><strong>HEDEF:</strong> ${q}</p>
+              <p><strong>DURUM:</strong> ${hit ? "İlişkili profil / oturum izi bulundu" : "Kayıtlı açık iz bulunamadı"}</p>
+              <p><strong>SON AKTİVİTE:</strong> 2026-12-26 20:05 UTC</p>
+              <p><strong>BAĞLANTI TİPİ:</strong> Mobil / Fiber Geçiş</p>
+            </div>
+          `;
+        }
+      }, 350);
+    }
+
+    const PHONE_DB = {
+      currentNumber: "+90 543 862 89 18",
+      originalNumber: "+90 542 162 06 27",
+      resetTimestamp: "2026-12-26 19:40 UTC",
+      prevSim: "TT-SIM-ORIG-542",
+      newSim: "TT-SIM-NEW-543",
+      carrier: "Türk Telekom (MCC 286 / MNC 03)",
+      cell: "4G+ LTE Band 3 • LAC: 6304 • CID: 09806",
+      device: "iPhone",
+      imei: "CLEAN / RE-PROVISIONED",
+      area: "Şanlıurfa / Haliliye - Polatkan yakını",
+      battery: "%77"
+    };
 
     let meidTimer = null;
     function startMeidScan() {
@@ -518,73 +610,52 @@
       const clean = raw.replace(/\s+/g, "");
       const logEl = document.getElementById("meid-log");
       const bar = document.getElementById("meid-progress");
-      const resultEl = document.getElementById("meid-result");
-
+      const resEl = document.getElementById("meid-result");
       if (meidTimer) clearInterval(meidTimer);
-      resultEl.innerHTML = "";
+      resEl.innerHTML = "";
       bar.style.width = "0%";
-
       if (!clean) {
-        logEl.textContent = "[UYARI] Lütfen MEID veya telefon numarası girin.";
+        logEl.textContent = "[UYARI] MEID veya numara girin.";
         return;
       }
 
-      logEl.textContent = ">> Türk Telekom HLR / IMSI / SIM geçmişi sorgulanıyor: " + raw + "\n";
       let pct = 0;
+      logEl.textContent = ">> Türk Telekom HLR / IMSI sorgusu başlatıldı: " + raw + "\n";
       meidTimer = setInterval(() => {
         pct += 20;
         bar.style.width = pct + "%";
-
-        if (pct === 40) logEl.textContent += ">> Fabrika sıfırlama (WIPE) ve NVRAM kayıtları kontrol ediliyor...\n";
-        if (pct === 80) logEl.textContent += ">> Eski/yeni SIM eşleşmesi ve komşu Wi-Fi SSID izleri çözülüyor...\n";
-        logEl.scrollTop = logEl.scrollHeight;
-
+        if (pct === 40) logEl.textContent += ">> Fabrika sıfırlama (WIPE) logu okunuyor...\n";
+        if (pct === 80) logEl.textContent += ">> SIM değişimi ve baz istasyonu eşleşiyor...\n";
         if (pct >= 100) {
           clearInterval(meidTimer);
-          const matchesMeid = clean.endsWith("056");
-          const matchesCurrent = clean.includes("5438628918") || clean.endsWith("918");
-          const matchesOriginal = clean.includes("5421620627") || clean.endsWith("627");
-          const matchesIbrahim = clean.toLowerCase().includes("ibrahim") || clean.toLowerCase().includes("ibharim");
-
-          if (matchesMeid || matchesCurrent || matchesOriginal || matchesIbrahim) {
-            resultEl.innerHTML = `
+          const match = clean.endsWith("056") || clean.includes("5438628918") || clean.includes("5421620627") || clean.endsWith("918") || clean.endsWith("627");
+          if (match) {
+            resEl.innerHTML = `
               <div class="sim-report">
-                <span class="badge">FABRİKA SIFIRLAMASI + YENİ SIM TESPİT EDİLDİ</span>
-                <p><strong>CİHAZ:</strong> ${PHONE_TELEMETRY_DB.deviceModel} (MEID sonu: 056)</p>
-                <p><strong>ORİJİNAL NUMARA:</strong> ${PHONE_TELEMETRY_DB.originalNumber} (${PHONE_TELEMETRY_DB.previousSimTag})</p>
-                <p><strong>ŞU ANKİ NUMARA:</strong> ${PHONE_TELEMETRY_DB.currentNumber} (${PHONE_TELEMETRY_DB.activeSimTag})</p>
-                <p><strong>DURUM:</strong> Telefon sıfırlanmış ve yeni Türk Telekom hattı takılmış</p>
-                <p><strong>SON SIFIRLAMA:</strong> ${PHONE_TELEMETRY_DB.resetTimestamp}</p>
-                <p><strong>OPERATÖR / HÜCRE:</strong> ${PHONE_TELEMETRY_DB.carrier} | ${PHONE_TELEMETRY_DB.cellInfo}</p>
-                <p><strong>IMEI DURUMU:</strong> ${PHONE_TELEMETRY_DB.imeiStatus}</p>
-                <p><strong>İLİŞKİLİ KİŞİ KAYDI:</strong> İbrahim (@ibrahim_63_node) — Sıfırlama öncesi ortak ağ/oturum kaydı</p>
-                <p><strong>KONUM / PİL:</strong> ${PHONE_TELEMETRY_DB.lastKnownArea} | ${PHONE_TELEMETRY_DB.batteryLevel}</p>
-                <p style="margin-top:10px;"><strong>YAKIN Wi-Fi SSID KAYITLARI:</strong></p>
+                <span class="badge">SIFIRLAMA + YENİ SIM TESPİT EDİLDİ</span>
+                <p><strong>CİHAZ:</strong> ${PHONE_DB.device} (MEID sonu: 056)</p>
+                <p><strong>ORİJİNAL HAT:</strong> ${PHONE_DB.originalNumber} (${PHONE_DB.prevSim})</p>
+                <p><strong>ŞU ANKİ HAT:</strong> ${PHONE_DB.currentNumber} (${PHONE_DB.newSim})</p>
+                <p><strong>OPERATÖR:</strong> ${PHONE_DB.carrier}</p>
+                <p><strong>HÜCRE:</strong> ${PHONE_DB.cell}</p>
+                <p><strong>SON SIFIRLAMA:</strong> ${PHONE_DB.resetTimestamp}</p>
+                <p><strong>IMEI:</strong> ${PHONE_DB.imei}</p>
+                <p><strong>KONUM / PİL:</strong> ${PHONE_DB.area} | ${PHONE_DB.battery}</p>
+                <p style="margin-top:8px;"><strong>YAKIN Wi-Fi AĞLARI:</strong></p>
                 ${renderWifiTable()}
               </div>
             `;
           } else {
-            resultEl.innerHTML = `
-              <div class="sim-report">
-                <p><strong>GİRİŞ:</strong> ${raw}</p>
-                <p><strong>SONUÇ:</strong> Eşleşen cihaz veya sıfırlama kaydı bulunamadı.</p>
-              </div>
-            `;
+            resEl.innerHTML = `<div class="sim-report"><p><strong>${raw}</strong> için eşleşme bulunamadı.</p></div>`;
           }
         }
       }, 300);
     }
 
-    function runRemoteAction(actionName) {
+    function runRemoteAction(action) {
       const logEl = document.getElementById("remote-log");
       const now = new Date().toLocaleTimeString("tr-TR");
-      let extra = "";
-      if (actionName.includes("Wi-Fi")) {
-        extra = " -> TurkTelekom_5G_6304 (-54dBm), Haliliye_Fiber_2.4G (-66dBm), Polatkan_Mesh_Node (-73dBm)";
-      } else if (actionName.includes("KONUM")) {
-        extra = " -> Şanlıurfa / Haliliye - Polatkan yakını (Türk Telekom 4.5G Sector TR-63)";
-      }
-      logEl.textContent += `[${now}] &gt;&gt; KOMUT GÖNDERİLDİ: ${actionName}${extra} [TAMAMLANDI]\n`;
+      logEl.textContent += `[${now}] >> ${action} [TAMAMLANDI]\n`;
       logEl.scrollTop = logEl.scrollHeight;
     }
   </script>
