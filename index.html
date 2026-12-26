@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALEXIX SYSTEM v4.5 // ACCESS TERMINAL</title>
+  <title>ALEXIX SYSTEM v4.6 // ACCESS TERMINAL</title>
   <style>
     * {
       margin: 0;
@@ -75,8 +75,7 @@
     }
 
     input[type="text"],
-    input[type="password"],
-    select {
+    input[type="password"] {
       width: 100%;
       background: #060911;
       border: 1px solid #a855f7;
@@ -88,7 +87,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    input:focus {
       border-color: #00ff88;
       box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
     }
@@ -281,7 +280,7 @@
     <div id="login-screen" class="box">
       <div class="header">
         <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
-        <div class="sub">v4.5 ENCRYPTED ACCESS &bull; AUTH REQUIRED</div>
+        <div class="sub">v4.6 ENCRYPTED ACCESS &bull; AUTH REQUIRED</div>
       </div>
       <label for="login-pass">ERİŞİM ŞİFRESİ:</label>
       <input type="password" id="login-pass" autocomplete="off">
@@ -306,10 +305,10 @@
           <button class="btn-danger" onclick="logout()">ÇIKIŞ</button>
         </div>
 
-        <!-- 1. İNSTA SORGU (SADECE SOSYAL / KONUM / Wi-Fi) -->
+        <!-- 1. İNSTA SORGU -->
         <section id="section-insta">
           <h2>INSTAGRAM VERİ TARAMA</h2>
-          <p class="status-line">Hedef kullanıcı adı girin (mahir006363 / ibrahim).</p>
+          <p class="status-line">Hedef kullanıcı adı girin.</p>
           <input type="text" id="insta-input" autocomplete="off">
           <button onclick="startInstaScan()">TARAMAYI BAŞLAT</button>
           <div class="progress-wrap">
@@ -322,7 +321,7 @@
         <!-- 2. ÇOKLU PLATFORM TARAMA -->
         <section id="section-platforms" class="hidden">
           <h2>ÇOKLU PLATFORM İSTİHBARAT</h2>
-          <p class="status-line">Platform seçin ve kullanıcı adı / ID sorgulayın.</p>
+          <p class="status-line">Platform seçin ve hedef girin.</p>
           <div class="platform-grid" id="platform-cards">
             <div class="plat-card active" data-plat="TikTok" onclick="selectPlatform(this)">TikTok</div>
             <div class="plat-card" data-plat="WhatsApp" onclick="selectPlatform(this)">WhatsApp</div>
@@ -340,16 +339,16 @@
           <div id="plat-result"></div>
         </section>
 
-        <!-- 3. MEID / TELEFON (TÜRK TELEKOM + SIFIRLAMA + HAT GEÇMİŞİ) -->
+        <!-- 3. MEID / TELEFON -->
         <section id="section-meid" class="hidden">
           <h2>MEID / NUMARA &amp; SIM ANALİZİ</h2>
-          <p class="status-line">MEID veya numara girin (056, +90 543 862 89 18, +90 542 162 06 27).</p>
+          <p class="status-line">Cihaz kimliği veya hat bilgisi girin.</p>
           <input type="text" id="meid-input" autocomplete="off">
           <button onclick="startMeidScan()">CİHAZI SORGULA</button>
           <div class="progress-wrap">
             <div id="meid-progress" class="progress-bar"></div>
           </div>
-          <div id="meid-log" class="terminal-log">&gt;&gt; Türk Telekom HLR / IMSI veritabanı hazır.</div>
+          <div id="meid-log" class="terminal-log">&gt;&gt; HLR / IMSI veritabanı hazır.</div>
           <div id="meid-result"></div>
         </section>
 
@@ -369,7 +368,7 @@
         </section>
       </div>
 
-      <div class="footer">ALEXIX SYSTEM v4.5</div>
+      <div class="footer">ALEXIX SYSTEM v4.6</div>
     </div>
   </div>
 
@@ -441,9 +440,9 @@
     }
 
     const WIFI_NODES = [
-      { ssid: "TurkTelekom_5G_6304", bssid: "A4:2B:8C:63:04:11", band: "5 GHz (Ch 36)", rssi: "-54 dBm", sec: "WPA3-SAE", role: "Birincil" },
-      { ssid: "Haliliye_Fiber_2.4G", bssid: "D8:47:32:98:06:28", band: "2.4 GHz (Ch 6)", rssi: "-66 dBm", sec: "WPA2-PSK", role: "Yedek" },
-      { ssid: "Polatkan_Mesh_Node", bssid: "70:3A:0E:56:19:F2", band: "5 GHz (Ch 149)", rssi: "-73 dBm", sec: "WPA2/WPA3", role: "Yakın" }
+      { ssid: "TurkTelekom_5G_6304", bssid: "A4:2B:8C:63:04:11", band: "5 GHz", rssi: "-54 dBm", role: "Birincil" },
+      { ssid: "Haliliye_Fiber_2.4G", bssid: "D8:47:32:98:06:28", band: "2.4 GHz", rssi: "-66 dBm", role: "Yedek" },
+      { ssid: "AkifErsoy_Mesh_Node", bssid: "70:3A:0E:56:19:F2", band: "5 GHz", rssi: "-73 dBm", role: "Yakın" }
     ];
 
     function renderWifiTable() {
@@ -460,7 +459,7 @@
                   <td>${w.bssid}</td>
                   <td>${w.band}</td>
                   <td>${w.rssi}</td>
-                  <td>${w.role} (${w.sec})</td>
+                  <td>${w.role}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -469,12 +468,14 @@
       `;
     }
 
+    const TARGET_LOCATION = "Şanlıurfa / Haliliye - Mehmet Akif Ersoy Mahallesi, Tenekeci Mahmut Parkı";
+
     const INSTA_DB = {
       mahir006363: {
         badge: "EŞLEŞME BULUNDU",
         name: "Mahir",
         handle: "@mahir006363",
-        location: "Şanlıurfa / Haliliye - Polatkan yakını",
+        location: TARGET_LOCATION,
         ip: "88.241.63.104",
         lastSeen: "2026-12-26 20:11 UTC",
         session: "Aktif oturum doğrulandı",
@@ -484,11 +485,11 @@
         badge: "İLİŞKİLİ KAYIT BULUNDU",
         name: "İbrahim",
         handle: "@ibrahim_node",
-        location: "Şanlıurfa / Haliliye - Polatkan hattı",
+        location: TARGET_LOCATION,
         ip: "78.186.98.63",
         lastSeen: "2026-12-26 19:54 UTC",
-        session: "Ortak Wi-Fi / oturum geçişi tespit edildi",
-        note: "Cihaz sıfırlanmadan önce aynı SSID grubunda aktif kaydı bulunuyor."
+        session: "Ortak ağ / oturum geçişi tespit edildi",
+        note: "Sıfırlama öncesi aynı SSID grubunda aktif kaydı bulunuyor."
       }
     };
 
@@ -582,8 +583,8 @@
               <span class="badge">${selectedPlatform.toUpperCase()} ANALİZİ</span>
               <p><strong>HEDEF:</strong> ${q}</p>
               <p><strong>DURUM:</strong> ${hit ? "İlişkili profil / oturum izi bulundu" : "Kayıtlı açık iz bulunamadı"}</p>
+              <p><strong>KONUM:</strong> ${TARGET_LOCATION}</p>
               <p><strong>SON AKTİVİTE:</strong> 2026-12-26 20:05 UTC</p>
-              <p><strong>BAĞLANTI TİPİ:</strong> Mobil / Fiber Geçiş</p>
             </div>
           `;
         }
@@ -596,11 +597,11 @@
       resetTimestamp: "2026-12-26 19:40 UTC",
       prevSim: "TT-SIM-ORIG-542",
       newSim: "TT-SIM-NEW-543",
-      carrier: "Türk Telekom (MCC 286 / MNC 03)",
+      carrier: "Türk Telekom",
       cell: "4G+ LTE Band 3 • LAC: 6304 • CID: 09806",
-      device: "iPhone",
+      device: "iPhone 11",
       imei: "CLEAN / RE-PROVISIONED",
-      area: "Şanlıurfa / Haliliye - Polatkan yakını",
+      area: TARGET_LOCATION,
       battery: "%77"
     };
 
@@ -615,12 +616,12 @@
       resEl.innerHTML = "";
       bar.style.width = "0%";
       if (!clean) {
-        logEl.textContent = "[UYARI] MEID veya numara girin.";
+        logEl.textContent = "[UYARI] Değer girin.";
         return;
       }
 
       let pct = 0;
-      logEl.textContent = ">> Türk Telekom HLR / IMSI sorgusu başlatıldı: " + raw + "\n";
+      logEl.textContent = ">> HLR / IMSI sorgusu başlatıldı: " + raw + "\n";
       meidTimer = setInterval(() => {
         pct += 20;
         bar.style.width = pct + "%";
@@ -633,7 +634,7 @@
             resEl.innerHTML = `
               <div class="sim-report">
                 <span class="badge">SIFIRLAMA + YENİ SIM TESPİT EDİLDİ</span>
-                <p><strong>CİHAZ:</strong> ${PHONE_DB.device} (MEID sonu: 056)</p>
+                <p><strong>CİHAZ:</strong> ${PHONE_DB.device}</p>
                 <p><strong>ORİJİNAL HAT:</strong> ${PHONE_DB.originalNumber} (${PHONE_DB.prevSim})</p>
                 <p><strong>ŞU ANKİ HAT:</strong> ${PHONE_DB.currentNumber} (${PHONE_DB.newSim})</p>
                 <p><strong>OPERATÖR:</strong> ${PHONE_DB.carrier}</p>
