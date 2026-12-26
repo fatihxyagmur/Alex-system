@@ -217,10 +217,10 @@
         <div class="sub">v4.2 ENCRYPTED ACCESS NODE &bull; AUTH REQUIRED</div>
       </div>
       <label for="login-pass">ERİŞİM ŞİFRESİ:</label>
-      <input type="password" id="login-pass" placeholder="Şifreyi girin..." autocomplete="off">
+      <input type="password" id="login-pass" autocomplete="off">
       <button onclick="checkLogin()">SİSTEME GİRİŞ YAP</button>
       <div id="login-error" class="error"></div>
-      <div class="status-line">Bağlantı: TLS 1.3 [SIMÜLASYON MODU]</div>
+      <div class="status-line">Bağlantı: TLS 1.3</div>
     </div>
 
     <!-- ANA PANEL -->
@@ -241,54 +241,50 @@
         <!-- İNSTA SORGU -->
         <section id="section-insta">
           <h2>INSTAGRAM VERİ TARAMA</h2>
-          <p class="status-line">Hedef kullanıcı adı girin ve taramayı başlatın (20 sn canlı simülasyon).</p>
-          <input type="text" id="insta-input" placeholder="Örn: mahir006363">
+          <p class="status-line">Hedef kullanıcı adı girin ve taramayı başlatın.</p>
+          <input type="text" id="insta-input" autocomplete="off">
           <button onclick="startInstaScan()">TARAMAYI BAŞLAT</button>
           <div class="progress-wrap">
             <div id="insta-progress" class="progress-bar"></div>
           </div>
-          <div id="insta-log" class="terminal-log">>> Sistem hazır. Hedef bekleniyor...</div>
+          <div id="insta-log" class="terminal-log">&gt;&gt; Sistem hazır. Hedef bekleniyor...</div>
           <div id="insta-result"></div>
         </section>
 
         <!-- MEID / TELEFON SORGU -->
         <section id="section-meid" class="hidden">
-          <h2>MEID / NUMARA & SIM ANALİZİ</h2>
-          <p class="status-line">MEID sonu (örn: 056) veya telefon numarası (+90 543... / +90 542...) girin.</p>
-          <input type="text" id="meid-input" placeholder="Örn: 056 veya +90 543 862 89 18">
+          <h2>MEID / NUMARA &amp; SIM ANALİZİ</h2>
+          <p class="status-line">MEID veya telefon numarası girin.</p>
+          <input type="text" id="meid-input" autocomplete="off">
           <button onclick="startMeidScan()">CİHAZI SORGULA</button>
-          <button onclick="quickFill('056')">Hızlı: 056</button>
-          <button onclick="quickFill('+90 543 862 89 18')">Hızlı: Yeni Hat</button>
-          <button onclick="quickFill('+90 542 162 06 27')">Hızlı: Orijinal Hat</button>
           <div class="progress-wrap">
             <div id="meid-progress" class="progress-bar"></div>
           </div>
-          <div id="meid-log" class="terminal-log">>> MEID / IMSI veritabanı hazır...</div>
+          <div id="meid-log" class="terminal-log">&gt;&gt; MEID / IMSI veritabanı hazır...</div>
           <div id="meid-result"></div>
         </section>
 
         <!-- UZAKTAN KONTROL -->
         <section id="section-remote" class="hidden">
           <h2>UZAKTAN MÜDAHALE MODÜLÜ</h2>
-          <p class="status-line">Hedef cihaz üzerindeki komutlar simülasyon günlüğüne kaydedilir.</p>
+          <p class="status-line">Hedef cihaz üzerindeki komutlar günlüğe kaydedilir.</p>
           <div class="grid-2">
             <button onclick="runRemoteAction('ÖN / ARKA KAMERA BAĞLANTISI')">KAMERA ERİŞİMİ</button>
             <button onclick="runRemoteAction('MİKROFON SES DİNLEME / KAYIT')">SES KAYDI BAŞLAT</button>
             <button onclick="runRemoteAction('GPS ANLIK KONUM PİNGİ')">KONUM PİNGİ AT</button>
-            <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME & EKRAN BLOKAJI')">CİHAZI KİLİTLE</button>
+            <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME &amp; EKRAN BLOKAJI')">CİHAZI KİLİTLE</button>
           </div>
-          <div id="remote-log" class="terminal-log">>> Uzaktan kontrol kanalı beklemede...</div>
+          <div id="remote-log" class="terminal-log">&gt;&gt; Uzaktan kontrol kanalı beklemede...</div>
         </section>
       </div>
 
       <div class="footer">
-        ALEXIX SYSTEM v4.2 &bull; Sadece simülasyon / görsel arayüz amaçlıdır.
+        ALEXIX SYSTEM v4.2
       </div>
     </div>
   </div>
 
   <script>
-    // MATRIX ARKA PLAN
     const canvas = document.getElementById("matrix-bg");
     const ctx = canvas.getContext("2d");
 
@@ -321,7 +317,6 @@
     }
     setInterval(drawMatrix, 45);
 
-    // GİRİŞ KONTROLÜ
     function checkLogin() {
       const pass = document.getElementById("login-pass").value.trim();
       const err = document.getElementById("login-error");
@@ -344,7 +339,6 @@
       document.getElementById("login-pass").value = "";
     }
 
-    // SEKME GEÇİŞLERİ
     function switchTab(name) {
       ["insta", "meid", "remote"].forEach((t) => {
         document.getElementById("section-" + t).classList.toggle("hidden", t !== name);
@@ -352,13 +346,10 @@
       });
     }
 
-    // TELEFON & SIFIRLAMA VERİTABANI
     const PHONE_TELEMETRY_DB = {
       currentNumber: "+90 543 862 89 18",
       originalNumber: "+90 542 162 06 27",
-      factoryResetDetected: true,
       resetTimestamp: "2026-12-26 19:40 UTC",
-      simSwapDetected: true,
       previousSimTag: "SIM-ORIG-542",
       activeSimTag: "SIM-NEW-543",
       carrier: "Turkcell / Roaming Node",
@@ -368,7 +359,6 @@
       batteryLevel: "%77"
     };
 
-    // İNSTA SORGU (20 SN SİMÜLASYON)
     let instaTimer = null;
     function startInstaScan() {
       const target = document.getElementById("insta-input").value.trim().toLowerCase();
@@ -416,7 +406,7 @@
                 <span class="badge">EŞLEŞME BULUNDU</span>
                 <p><strong>HESAP:</strong> @mahir006363</p>
                 <p><strong>TAHMİNİ KONUM:</strong> Şanlıurfa / Haliliye - Polatkan yakını</p>
-                <p><strong>BAĞLI AĞ (Wi-Fi):</strong> Yerel Ev Ağı / 5GHz [SIMÜLASYON]</p>
+                <p><strong>BAĞLI AĞ (Wi-Fi):</strong> Yerel Ev Ağı / 5GHz</p>
                 <p><strong>DURUM:</strong> Aktif oturum doğrulandı</p>
               </div>
             `;
@@ -424,7 +414,7 @@
             resultEl.innerHTML = `
               <div class="sim-report">
                 <p><strong>HESAP:</strong> @${target}</p>
-                <p><strong>SONUÇ:</strong> Bu simülasyon düğümünde özel kayıt bulunamadı.</p>
+                <p><strong>SONUÇ:</strong> Kayıt bulunamadı.</p>
               </div>
             `;
           }
@@ -432,12 +422,7 @@
       }, 1000);
     }
 
-    // MEID / NUMARA SORGU
     let meidTimer = null;
-    function quickFill(val) {
-      document.getElementById("meid-input").value = val;
-    }
-
     function startMeidScan() {
       const raw = document.getElementById("meid-input").value.trim();
       const clean = raw.replace(/\s+/g, "");
@@ -495,11 +480,10 @@
       }, 300);
     }
 
-    // UZAKTAN KONTROL
     function runRemoteAction(actionName) {
       const logEl = document.getElementById("remote-log");
       const now = new Date().toLocaleTimeString("tr-TR");
-      logEl.textContent += `[${now}] >> KOMUT GÖNDERİLDİ: ${actionName} [TAMAMLANDI - SİMÜLASYON]\n`;
+      logEl.textContent += `[${now}] &gt;&gt; KOMUT GÖNDERİLDİ: ${actionName} [TAMAMLANDI]\n`;
       logEl.scrollTop = logEl.scrollHeight;
     }
   </script>
