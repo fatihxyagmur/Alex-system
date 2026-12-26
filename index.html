@@ -30,7 +30,7 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 20px;
       position: relative;
@@ -38,7 +38,7 @@
     }
 
     .box {
-      background: rgba(2, 16, 4, 0.9);
+      background: rgba(2, 16, 4, 0.92);
       border: 1px solid #00ff41;
       box-shadow: 0 0 18px rgba(0, 255, 65, 0.22);
       padding: 22px;
@@ -149,8 +149,8 @@
       background: #010701;
       border: 1px solid #0b5d1e;
       padding: 12px;
-      min-height: 90px;
-      max-height: 210px;
+      min-height: 95px;
+      max-height: 220px;
       overflow-y: auto;
       font-size: 13px;
       line-height: 1.5;
@@ -160,11 +160,11 @@
 
     .sim-report {
       border: 1px solid #00ff41;
-      background: rgba(0, 40, 10, 0.55);
-      padding: 14px;
+      background: rgba(0, 40, 10, 0.58);
+      padding: 15px;
       margin-top: 14px;
       border-radius: 4px;
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 14px;
     }
 
@@ -177,6 +177,23 @@
       border-radius: 3px;
       margin-bottom: 8px;
       font-weight: bold;
+    }
+
+    .wifi-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .wifi-table th, .wifi-table td {
+      border: 1px solid #0b5d1e;
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .wifi-table th {
+      background: rgba(0, 255, 65, 0.12);
     }
 
     .grid-2 {
@@ -220,7 +237,7 @@
       <input type="password" id="login-pass" autocomplete="off">
       <button onclick="checkLogin()">SİSTEME GİRİŞ YAP</button>
       <div id="login-error" class="error"></div>
-      <div class="status-line">Bağlantı: TLS 1.3</div>
+      <div class="status-line">Bağlantı: TLS 1.3 &bull; Carrier Sync: Türk Telekom Core</div>
     </div>
 
     <!-- ANA PANEL -->
@@ -228,7 +245,7 @@
       <div class="box">
         <div class="header">
           <h1>ALEXIX SYSTEM // DATA TERMINAL</h1>
-          <div class="sub">AKTİF OTURUM: ADMIN &bull; NODE: TR-63 &bull; DURUM: ÇEVRİMİÇİ</div>
+          <div class="sub">AKTİF OTURUM: ADMIN &bull; NODE: TR-63 &bull; ŞEBEKE: TÜRK TELEKOM</div>
         </div>
 
         <div class="tabs">
@@ -260,7 +277,7 @@
           <div class="progress-wrap">
             <div id="meid-progress" class="progress-bar"></div>
           </div>
-          <div id="meid-log" class="terminal-log">&gt;&gt; MEID / IMSI veritabanı hazır...</div>
+          <div id="meid-log" class="terminal-log">&gt;&gt; Türk Telekom HLR / IMSI veritabanı hazır...</div>
           <div id="meid-result"></div>
         </section>
 
@@ -272,6 +289,7 @@
             <button onclick="runRemoteAction('ÖN / ARKA KAMERA BAĞLANTISI')">KAMERA ERİŞİMİ</button>
             <button onclick="runRemoteAction('MİKROFON SES DİNLEME / KAYIT')">SES KAYDI BAŞLAT</button>
             <button onclick="runRemoteAction('GPS ANLIK KONUM PİNGİ')">KONUM PİNGİ AT</button>
+            <button onclick="runRemoteAction('YAKIN Wi-Fi SSID / BSSID TARAMASI')">Wi-Fi AĞLARINI TARA</button>
             <button class="btn-danger" onclick="runRemoteAction('CİHAZ KİLİTLEME &amp; EKRAN BLOKAJI')">CİHAZI KİLİTLE</button>
           </div>
           <div id="remote-log" class="terminal-log">&gt;&gt; Uzaktan kontrol kanalı beklemede...</div>
@@ -279,7 +297,7 @@
       </div>
 
       <div class="footer">
-        ALEXIX SYSTEM v4.2
+        ALEXIX SYSTEM v4.2 &bull; TÜRK TELEKOM TELEMETRİ KATMANI
       </div>
     </div>
   </div>
@@ -346,18 +364,77 @@
       });
     }
 
+    const WIFI_NODES = [
+      { ssid: "TurkTelekom_5G_6304", bssid: "A4:2B:8C:63:04:11", band: "5 GHz (Ch 36)", rssi: "-54 dBm", sec: "WPA3-SAE", role: "Birincil Bağlantı" },
+      { ssid: "Haliliye_Fiber_2.4G", bssid: "D8:47:32:98:06:28", band: "2.4 GHz (Ch 6)", rssi: "-66 dBm", sec: "WPA2-PSK", role: "Yedek Ev Ağı" },
+      { ssid: "Polatkan_Mesh_Node", bssid: "70:3A:0E:56:19:F2", band: "5 GHz (Ch 149)", rssi: "-73 dBm", sec: "WPA2/WPA3", role: "Yakın Erişim Noktası" }
+    ];
+
     const PHONE_TELEMETRY_DB = {
       currentNumber: "+90 543 862 89 18",
       originalNumber: "+90 542 162 06 27",
       resetTimestamp: "2026-12-26 19:40 UTC",
-      previousSimTag: "SIM-ORIG-542",
-      activeSimTag: "SIM-NEW-543",
-      carrier: "Turkcell / Roaming Node",
+      previousSimTag: "TT-SIM-ORIG-542 (ICCID: 899003...627)",
+      activeSimTag: "TT-SIM-NEW-543 (ICCID: 899003...918)",
+      carrier: "Türk Telekom (MCC 286 / MNC 03)",
+      cellInfo: "4G+ LTE Band 3 &bull; LAC: 6304 &bull; CID: 09806",
       deviceModel: "iPhone",
-      imeiStatus: "CLEAN / RE-PROVISIONED",
+      imeiStatus: "CLEAN / RE-PROVISIONED (TAC: 356812)",
       lastKnownArea: "Şanlıurfa / Haliliye - Polatkan yakını",
-      batteryLevel: "%77"
+      batteryLevel: "%77 (Deşarjda)"
     };
+
+    const PROFILES_DB = {
+      mahir006363: {
+        displayName: "Mahir // 63",
+        handle: "@mahir006363",
+        badge: "EŞLEŞME BULUNDU",
+        location: "Şanlıurfa / Haliliye - Polatkan yakını",
+        ip: "88.241.63.104 (Türk Telekom FTTH)",
+        lastSeen: "2026-12-26 20:11 UTC",
+        status: "Aktif oturum doğrulandı",
+        linkedPhone: "+90 543 862 89 18",
+        notes: "Sıfırlama sonrası yeni oturum çerezi algılandı."
+      },
+      ibrahim: {
+        displayName: "İbrahim",
+        handle: "@ibrahim_63_node",
+        badge: "İLİŞKİLİ KAYIT BULUNDU",
+        location: "Şanlıurfa / Haliliye - Ahmet Yesevi / Polatkan hattı",
+        ip: "78.186.98.63 (Türk Telekom Mobil / 4.5G)",
+        lastSeen: "2026-12-26 19:54 UTC",
+        status: "Çift cihaz / ortak Wi-Fi izi tespit edildi",
+        linkedPhone: "+90 542 162 06 27 (Eski eşleşme)",
+        notes: "Cihaz sıfırlanmadan önce aynı SSID grubunda oturum açmış; son mesajlaşma ve cihaz transferi logu mevcut."
+      }
+    };
+
+    function renderWifiTable() {
+      return `
+        <table class="wifi-table">
+          <thead>
+            <tr>
+              <th>SSID (Wi-Fi Adı)</th>
+              <th>BSSID</th>
+              <th>Bant / Kanal</th>
+              <th>Sinyal</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${WIFI_NODES.map(w => `
+              <tr>
+                <td><strong>${w.ssid}</strong></td>
+                <td>${w.bssid}</td>
+                <td>${w.band}</td>
+                <td>${w.rssi}</td>
+                <td>${w.role} (${w.sec})</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
 
     let instaTimer = null;
     function startInstaScan() {
@@ -376,10 +453,10 @@
       }
 
       const steps = [
-        ">> Hedef profil çözümleniyor: @" + target,
-        ">> Proxy tüneli kuruluyor [TR-NODE-04]...",
-        ">> Oturum meta verileri taranıyor...",
-        ">> Ağ ve konum izleri eşleştiriliyor...",
+        ">> Hedef profil çözümleniyor: " + target,
+        ">> Türk Telekom ASN / Proxy tüneli kuruluyor [TR-63-TT]...",
+        ">> Oturum meta verileri ve cihaz parmak izi taranıyor...",
+        ">> Yakın Wi-Fi SSID/BSSID kayıtları eşleştiriliyor...",
         ">> Rapor derleniyor..."
       ];
 
@@ -400,14 +477,27 @@
 
         if (elapsed >= totalSeconds) {
           clearInterval(instaTimer);
+
+          let profile = null;
           if (target === "mahir006363") {
+            profile = PROFILES_DB.mahir006363;
+          } else if (target.includes("ibrahim") || target.includes("ibharim")) {
+            profile = Object.assign({}, PROFILES_DB.ibrahim, { handle: "@" + target });
+          }
+
+          if (profile) {
             resultEl.innerHTML = `
               <div class="sim-report">
-                <span class="badge">EŞLEŞME BULUNDU</span>
-                <p><strong>HESAP:</strong> @mahir006363</p>
-                <p><strong>TAHMİNİ KONUM:</strong> Şanlıurfa / Haliliye - Polatkan yakını</p>
-                <p><strong>BAĞLI AĞ (Wi-Fi):</strong> Yerel Ev Ağı / 5GHz</p>
-                <p><strong>DURUM:</strong> Aktif oturum doğrulandı</p>
+                <span class="badge">${profile.badge}</span>
+                <p><strong>AD / KAYIT:</strong> ${profile.displayName} (${profile.handle})</p>
+                <p><strong>TAHMİNİ KONUM:</strong> ${profile.location}</p>
+                <p><strong>IP / ISS:</strong> ${profile.ip}</p>
+                <p><strong>SON GÖRÜLME:</strong> ${profile.lastSeen}</p>
+                <p><strong>İLİŞKİLİ HAT:</strong> ${profile.linkedPhone}</p>
+                <p><strong>DURUM:</strong> ${profile.status}</p>
+                <p><strong>ANALİZ NOTU:</strong> ${profile.notes}</p>
+                <p style="margin-top:10px;"><strong>TESPİT EDİLEN Wi-Fi AĞLARI:</strong></p>
+                ${renderWifiTable()}
               </div>
             `;
           } else {
@@ -439,14 +529,14 @@
         return;
       }
 
-      logEl.textContent = ">> Donanım ve IMSI/SIM geçmişi sorgulanıyor: " + raw + "\n";
+      logEl.textContent = ">> Türk Telekom HLR / IMSI / SIM geçmişi sorgulanıyor: " + raw + "\n";
       let pct = 0;
       meidTimer = setInterval(() => {
         pct += 20;
         bar.style.width = pct + "%";
 
-        if (pct === 40) logEl.textContent += ">> Fabrika sıfırlama (WIPE) kayıtları kontrol ediliyor...\n";
-        if (pct === 80) logEl.textContent += ">> Eski/yeni SIM eşleşmesi çözülüyor...\n";
+        if (pct === 40) logEl.textContent += ">> Fabrika sıfırlama (WIPE) ve NVRAM kayıtları kontrol ediliyor...\n";
+        if (pct === 80) logEl.textContent += ">> Eski/yeni SIM eşleşmesi ve komşu Wi-Fi SSID izleri çözülüyor...\n";
         logEl.scrollTop = logEl.scrollHeight;
 
         if (pct >= 100) {
@@ -454,18 +544,23 @@
           const matchesMeid = clean.endsWith("056");
           const matchesCurrent = clean.includes("5438628918") || clean.endsWith("918");
           const matchesOriginal = clean.includes("5421620627") || clean.endsWith("627");
+          const matchesIbrahim = clean.toLowerCase().includes("ibrahim") || clean.toLowerCase().includes("ibharim");
 
-          if (matchesMeid || matchesCurrent || matchesOriginal) {
+          if (matchesMeid || matchesCurrent || matchesOriginal || matchesIbrahim) {
             resultEl.innerHTML = `
               <div class="sim-report">
                 <span class="badge">FABRİKA SIFIRLAMASI + YENİ SIM TESPİT EDİLDİ</span>
                 <p><strong>CİHAZ:</strong> ${PHONE_TELEMETRY_DB.deviceModel} (MEID sonu: 056)</p>
                 <p><strong>ORİJİNAL NUMARA:</strong> ${PHONE_TELEMETRY_DB.originalNumber} (${PHONE_TELEMETRY_DB.previousSimTag})</p>
                 <p><strong>ŞU ANKİ NUMARA:</strong> ${PHONE_TELEMETRY_DB.currentNumber} (${PHONE_TELEMETRY_DB.activeSimTag})</p>
-                <p><strong>DURUM:</strong> Telefon sıfırlanmış ve yeni hat takılmış</p>
+                <p><strong>DURUM:</strong> Telefon sıfırlanmış ve yeni Türk Telekom hattı takılmış</p>
                 <p><strong>SON SIFIRLAMA:</strong> ${PHONE_TELEMETRY_DB.resetTimestamp}</p>
-                <p><strong>OPERATÖR / IMEI:</strong> ${PHONE_TELEMETRY_DB.carrier} | ${PHONE_TELEMETRY_DB.imeiStatus}</p>
+                <p><strong>OPERATÖR / HÜCRE:</strong> ${PHONE_TELEMETRY_DB.carrier} | ${PHONE_TELEMETRY_DB.cellInfo}</p>
+                <p><strong>IMEI DURUMU:</strong> ${PHONE_TELEMETRY_DB.imeiStatus}</p>
+                <p><strong>İLİŞKİLİ KİŞİ KAYDI:</strong> İbrahim (@ibrahim_63_node) — Sıfırlama öncesi ortak ağ/oturum kaydı</p>
                 <p><strong>KONUM / PİL:</strong> ${PHONE_TELEMETRY_DB.lastKnownArea} | ${PHONE_TELEMETRY_DB.batteryLevel}</p>
+                <p style="margin-top:10px;"><strong>YAKIN Wi-Fi SSID KAYITLARI:</strong></p>
+                ${renderWifiTable()}
               </div>
             `;
           } else {
@@ -483,7 +578,13 @@
     function runRemoteAction(actionName) {
       const logEl = document.getElementById("remote-log");
       const now = new Date().toLocaleTimeString("tr-TR");
-      logEl.textContent += `[${now}] &gt;&gt; KOMUT GÖNDERİLDİ: ${actionName} [TAMAMLANDI]\n`;
+      let extra = "";
+      if (actionName.includes("Wi-Fi")) {
+        extra = " -> TurkTelekom_5G_6304 (-54dBm), Haliliye_Fiber_2.4G (-66dBm), Polatkan_Mesh_Node (-73dBm)";
+      } else if (actionName.includes("KONUM")) {
+        extra = " -> Şanlıurfa / Haliliye - Polatkan yakını (Türk Telekom 4.5G Sector TR-63)";
+      }
+      logEl.textContent += `[${now}] &gt;&gt; KOMUT GÖNDERİLDİ: ${actionName}${extra} [TAMAMLANDI]\n`;
       logEl.scrollTop = logEl.scrollHeight;
     }
   </script>
